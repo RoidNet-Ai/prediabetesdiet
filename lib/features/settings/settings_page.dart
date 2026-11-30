@@ -12,7 +12,7 @@ class SettingsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(S.t('tabSettings'))),
+      appBar: AppBar(title: Text(S.t('tabMore'))),
       body: ListView(
         children: [
           ListTile(
