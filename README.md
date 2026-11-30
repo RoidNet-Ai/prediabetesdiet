@@ -2,11 +2,11 @@
 
 Flutter app (English and Arabic): plate method builder, 14-day meal plans with shopping lists, glycemic index table, weight and activity log.
 
-**Status: leaner-than-ideal v1.1 (guide thickened from 6 to 11 sections, same foods and plans). Nothing published.**
+**Status: leaner-than-ideal v1.2 (guide thickened from 6 to 11 sections, same foods and plans). Nothing published.**
 
 ## What is in it
 - Plate builder: half nonstarchy vegetables, one quarter carb foods, one quarter protein (40 foods to tap)
-- 14 days of breakfast, lunch and dinner ideas; every plan carb has a glycemic index of 55 or less; lunch and dinner differ in protein and carb each day; shopping list for week 1 and week 2
+- 28 days of breakfast, lunch and dinner ideas; every plan carb has a glycemic index of 55 or less; lunch and dinner differ in protein and carb each day; shopping list for week 1 and week 2
 - Glycemic index table: 80 generic foods with GI, serving and glycemic load; search and low (55 or less), medium (56 to 69), high (70 or more) filter
 - Weight and activity log (free limit 30 visible entries, rest behind Pro): change since first entry, 5% to 7% of starting weight range, minutes in the last 7 days against 150
 - Guide: 11 sections with the source named in each (5 added in this pass from CDC and NIDDK pages, kept in tools/extra_guide.json; re-run the merge after regenerating). 11 tests, including GI limits, shopping counts and log math

@@ -18,8 +18,8 @@ void main() {
     expect(gi.every((f) => f.gi > 0 && f.gi < 120 && f.ar.isNotEmpty), isTrue);
   });
 
-  test('plan: 14 days, low-GI carbs, lunch differs from dinner', () {
-    expect(plan.days.length, 14);
+  test('plan: 28 days, low-GI carbs, lunch differs from dinner', () {
+    expect(plan.days.length, 28);
     for (final d in plan.days) {
       for (final m in d.meals) {
         expect(m.veg, isNotEmpty);
@@ -36,7 +36,7 @@ void main() {
   });
 
   test('shopping counts add up', () {
-    for (final w in [1, 2]) {
+    for (final w in [1, 2, 3, 4]) {
       final total = plan.shopping(w).values.fold(0, (a, b) => a + b);
       final expected = plan.days.skip((w - 1) * 7).take(7).fold(0, (a, d) => a + d.meals.fold(0, (x, m) => x + m.all.length));
       expect(total, expected);

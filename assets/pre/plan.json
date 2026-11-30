@@ -1,818 +1,1350 @@
 {
-"items": [
-{
-"id": "salad",
-"en": "Mixed salad greens",
-"ar": "سلطة خضراء مشكلة",
-"sec": "veg",
-"gi": null
-},
-{
-"id": "green_beans",
-"en": "Green beans",
-"ar": "فاصوليا خضراء",
-"sec": "veg",
-"gi": null
-},
-{
-"id": "broccoli",
-"en": "Broccoli",
-"ar": "بروكلي",
-"sec": "veg",
-"gi": null
-},
-{
-"id": "cauliflower",
-"en": "Cauliflower",
-"ar": "قرنبيط",
-"sec": "veg",
-"gi": null
-},
-{
-"id": "zucchini",
-"en": "Zucchini",
-"ar": "كوسا",
-"sec": "veg",
-"gi": null
-},
-{
-"id": "peppers",
-"en": "Bell peppers",
-"ar": "فلفل رومي",
-"sec": "veg",
-"gi": null
-},
-{
-"id": "tomcuc",
-"en": "Tomato and cucumber",
-"ar": "طماطم وخيار",
-"sec": "veg",
-"gi": null
-},
-{
-"id": "spinach",
-"en": "Spinach",
-"ar": "سبانخ",
-"sec": "veg",
-"gi": null
-},
-{
-"id": "cabbage",
-"en": "Cabbage",
-"ar": "ملفوف",
-"sec": "veg",
-"gi": null
-},
-{
-"id": "mushrooms",
-"en": "Mushrooms",
-"ar": "فطر",
-"sec": "veg",
-"gi": null
-},
-{
-"id": "eggplant",
-"en": "Eggplant",
-"ar": "باذنجان",
-"sec": "veg",
-"gi": null
-},
-{
-"id": "okra",
-"en": "Okra",
-"ar": "بامية",
-"sec": "veg",
-"gi": null
-},
-{
-"id": "asparagus",
-"en": "Asparagus",
-"ar": "هليون",
-"sec": "veg",
-"gi": null
-},
-{
-"id": "radish_lettuce",
-"en": "Lettuce and radish",
-"ar": "خس وفجل",
-"sec": "veg",
-"gi": null
-},
-{
-"id": "oatmeal",
-"en": "Oatmeal",
-"ar": "شوفان",
-"sec": "carb",
-"gi": "oatmeal"
-},
-{
-"id": "wg_bread",
-"en": "100% whole grain bread",
-"ar": "خبز الحبوب الكاملة 100%",
-"sec": "carb",
-"gi": "wg_bread"
-},
-{
-"id": "apple",
-"en": "Apple",
-"ar": "تفاح",
-"sec": "carb",
-"gi": "apple"
-},
-{
-"id": "pear",
-"en": "Pear",
-"ar": "كمثرى",
-"sec": "carb",
-"gi": "pear"
-},
-{
-"id": "orange",
-"en": "Orange",
-"ar": "برتقال",
-"sec": "carb",
-"gi": "orange"
-},
-{
-"id": "peach",
-"en": "Peach",
-"ar": "خوخ",
-"sec": "carb",
-"gi": "peach"
-},
-{
-"id": "grapefruit",
-"en": "Grapefruit",
-"ar": "جريب فروت",
-"sec": "carb",
-"gi": "grapefruit"
-},
-{
-"id": "yogurt",
-"en": "Reduced-fat yogurt",
-"ar": "زبادي قليل الدسم",
-"sec": "carb",
-"gi": "yogurt_fruit"
-},
-{
-"id": "corn_tortilla",
-"en": "Corn tortilla",
-"ar": "تورتيلا الذرة",
-"sec": "carb",
-"gi": "corn_tortilla"
-},
-{
-"id": "brown_rice",
-"en": "Brown rice",
-"ar": "أرز بني",
-"sec": "carb",
-"gi": "brown_rice"
-},
-{
-"id": "spaghetti_wg",
-"en": "Whole-grain spaghetti",
-"ar": "سباغيتي كاملة الحبوب",
-"sec": "carb",
-"gi": "spaghetti_wg"
-},
-{
-"id": "quinoa",
-"en": "Quinoa",
-"ar": "كينوا",
-"sec": "carb",
-"gi": "quinoa"
-},
-{
-"id": "bulgur",
-"en": "Bulgur",
-"ar": "برغل",
-"sec": "carb",
-"gi": "bulgur"
-},
-{
-"id": "barley",
-"en": "Pearled barley",
-"ar": "شعير مقشر",
-"sec": "carb",
-"gi": "barley"
-},
-{
-"id": "lentils_c",
-"en": "Lentils",
-"ar": "عدس",
-"sec": "carb",
-"gi": "lentils"
-},
-{
-"id": "kidney_c",
-"en": "Kidney beans",
-"ar": "فاصوليا حمراء",
-"sec": "carb",
-"gi": "kidney_beans"
-},
-{
-"id": "milk",
-"en": "Skim milk",
-"ar": "حليب خالي الدسم",
-"sec": "carb",
-"gi": "milk_skim"
-},
-{
-"id": "eggs",
-"en": "Eggs",
-"ar": "بيض",
-"sec": "pro",
-"gi": null
-},
-{
-"id": "chicken",
-"en": "Grilled chicken",
-"ar": "دجاج مشوي",
-"sec": "pro",
-"gi": null
-},
-{
-"id": "fish",
-"en": "Baked fish",
-"ar": "سمك مخبوز",
-"sec": "pro",
-"gi": null
-},
-{
-"id": "tofu",
-"en": "Tofu",
-"ar": "توفو",
-"sec": "pro",
-"gi": null
-},
-{
-"id": "turkey",
-"en": "Turkey breast",
-"ar": "صدر ديك رومي",
-"sec": "pro",
-"gi": null
-},
-{
-"id": "black_beans_p",
-"en": "Black beans",
-"ar": "فاصوليا سوداء",
-"sec": "pro",
-"gi": null
-},
-{
-"id": "chickpeas_p",
-"en": "Chickpeas",
-"ar": "حمص",
-"sec": "pro",
-"gi": null
-},
-{
-"id": "cottage",
-"en": "Low-fat cottage cheese",
-"ar": "جبن قريش قليل الدسم",
-"sec": "pro",
-"gi": null
-},
-{
-"id": "lean_beef",
-"en": "Lean beef",
-"ar": "لحم بقري قليل الدهن",
-"sec": "pro",
-"gi": null
-}
-],
-"days": [
-{
-"day": 1,
-"b": {
-"v": [
-"tomcuc"
-],
-"c": [
-"wg_bread"
-],
-"p": [
-"eggs"
-]
-},
-"l": {
-"v": [
-"salad",
-"peppers"
-],
-"c": [
-"brown_rice"
-],
-"p": [
-"tofu"
-]
-},
-"d": {
-"v": [
-"cauliflower",
-"spinach"
-],
-"c": [
-"barley"
-],
-"p": [
-"chickpeas_p"
-]
-}
-},
-{
-"day": 2,
-"b": {
-"v": [
-"spinach"
-],
-"c": [
-"orange"
-],
-"p": [
-"tofu"
-]
-},
-"l": {
-"v": [
-"green_beans",
-"tomcuc"
-],
-"c": [
-"spaghetti_wg"
-],
-"p": [
-"turkey"
-]
-},
-"d": {
-"v": [
-"peppers",
-"eggplant"
-],
-"c": [
-"lentils_c"
-],
-"p": [
-"lean_beef"
-]
-}
-},
-{
-"day": 3,
-"b": {
-"v": [
-"peppers"
-],
-"c": [
-"peach"
-],
-"p": [
-"cottage"
-]
-},
-"l": {
-"v": [
-"broccoli",
-"spinach"
-],
-"c": [
-"quinoa"
-],
-"p": [
-"black_beans_p"
-]
-},
-"d": {
-"v": [
-"spinach",
-"radish_lettuce"
-],
-"c": [
-"kidney_c"
-],
-"p": [
-"eggs"
-]
-}
-},
-{
-"day": 4,
-"b": {
-"v": [
-"mushrooms"
-],
-"c": [
-"apple"
-],
-"p": [
-"eggs"
-]
-},
-"l": {
-"v": [
-"cauliflower",
-"cabbage"
-],
-"c": [
-"bulgur"
-],
-"p": [
-"chickpeas_p"
-]
-},
-"d": {
-"v": [
-"mushrooms",
-"broccoli"
-],
-"c": [
-"corn_tortilla"
-],
-"p": [
-"fish"
-]
-}
-},
-{
-"day": 5,
-"b": {
-"v": [
-"radish_lettuce"
-],
-"c": [
-"yogurt"
-],
-"p": [
-"turkey"
-]
-},
-"l": {
-"v": [
-"zucchini",
-"mushrooms"
-],
-"c": [
-"barley"
-],
-"p": [
-"lean_beef"
-]
-},
-"d": {
-"v": [
-"okra",
-"peppers"
-],
-"c": [
-"wg_bread"
-],
-"p": [
-"chicken"
-]
-}
-},
-{
-"day": 6,
-"b": {
-"v": [
-"tomcuc"
-],
-"c": [
-"oatmeal"
-],
-"p": [
-"tofu"
-]
-},
-"l": {
-"v": [
-"peppers",
-"eggplant"
-],
-"c": [
-"lentils_c"
-],
-"p": [
-"eggs"
-]
-},
-"d": {
-"v": [
-"radish_lettuce",
-"cabbage"
-],
-"c": [
-"brown_rice"
-],
-"p": [
-"tofu"
-]
-}
-},
-{
-"day": 7,
-"b": {
-"v": [
-"spinach"
-],
-"c": [
-"pear"
-],
-"p": [
-"cottage"
-]
-},
-"l": {
-"v": [
-"tomcuc",
-"okra"
-],
-"c": [
-"kidney_c"
-],
-"p": [
-"fish"
-]
-},
-"d": {
-"v": [
-"green_beans",
-"okra"
-],
-"c": [
-"spaghetti_wg"
-],
-"p": [
-"chickpeas_p"
-]
-}
-},
-{
-"day": 8,
-"b": {
-"v": [
-"peppers"
-],
-"c": [
-"corn_tortilla"
-],
-"p": [
-"eggs"
-]
-},
-"l": {
-"v": [
-"spinach",
-"asparagus"
-],
-"c": [
-"corn_tortilla"
-],
-"p": [
-"chicken"
-]
-},
-"d": {
-"v": [
-"cauliflower",
-"salad"
-],
-"c": [
-"quinoa"
-],
-"p": [
-"turkey"
-]
-}
-},
-{
-"day": 9,
-"b": {
-"v": [
-"mushrooms"
-],
-"c": [
-"wg_bread"
-],
-"p": [
-"turkey"
-]
-},
-"l": {
-"v": [
-"cabbage",
-"radish_lettuce"
-],
-"c": [
-"wg_bread"
-],
-"p": [
-"tofu"
-]
-},
-"d": {
-"v": [
-"peppers",
-"cauliflower"
-],
-"c": [
-"bulgur"
-],
-"p": [
-"fish"
-]
-}
-},
-{
-"day": 10,
-"b": {
-"v": [
-"radish_lettuce"
-],
-"c": [
-"orange"
-],
-"p": [
-"eggs"
-]
-},
-"l": {
-"v": [
-"mushrooms",
-"salad"
-],
-"c": [
-"brown_rice"
-],
-"p": [
-"chickpeas_p"
-]
-},
-"d": {
-"v": [
-"spinach",
-"tomcuc"
-],
-"c": [
-"barley"
-],
-"p": [
-"chicken"
-]
-}
-},
-{
-"day": 11,
-"b": {
-"v": [
-"tomcuc"
-],
-"c": [
-"peach"
-],
-"p": [
-"cottage"
-]
-},
-"l": {
-"v": [
-"eggplant",
-"green_beans"
-],
-"c": [
-"spaghetti_wg"
-],
-"p": [
-"turkey"
-]
-},
-"d": {
-"v": [
-"mushrooms",
-"eggplant"
-],
-"c": [
-"lentils_c"
-],
-"p": [
-"fish"
-]
-}
-},
-{
-"day": 12,
-"b": {
-"v": [
-"spinach"
-],
-"c": [
-"apple"
-],
-"p": [
-"eggs"
-]
-},
-"l": {
-"v": [
-"okra",
-"broccoli"
-],
-"c": [
-"quinoa"
-],
-"p": [
-"fish"
-]
-},
-"d": {
-"v": [
-"okra",
-"asparagus"
-],
-"c": [
-"kidney_c"
-],
-"p": [
-"tofu"
-]
-}
-},
-{
-"day": 13,
-"b": {
-"v": [
-"peppers"
-],
-"c": [
-"yogurt"
-],
-"p": [
-"turkey"
-]
-},
-"l": {
-"v": [
-"asparagus",
-"cauliflower"
-],
-"c": [
-"bulgur"
-],
-"p": [
-"chicken"
-]
-},
-"d": {
-"v": [
-"radish_lettuce",
-"green_beans"
-],
-"c": [
-"corn_tortilla"
-],
-"p": [
-"turkey"
-]
-}
-},
-{
-"day": 14,
-"b": {
-"v": [
-"mushrooms"
-],
-"c": [
-"oatmeal"
-],
-"p": [
-"eggs"
-]
-},
-"l": {
-"v": [
-"radish_lettuce",
-"zucchini"
-],
-"c": [
-"barley"
-],
-"p": [
-"fish"
-]
-},
-"d": {
-"v": [
-"green_beans",
-"zucchini"
-],
-"c": [
-"wg_bread"
-],
-"p": [
-"black_beans_p"
-]
-}
-}
-]
+ "items": [
+  {
+   "id": "salad",
+   "en": "Mixed salad greens",
+   "ar": "سلطة خضراء مشكلة",
+   "sec": "veg",
+   "gi": null
+  },
+  {
+   "id": "green_beans",
+   "en": "Green beans",
+   "ar": "فاصوليا خضراء",
+   "sec": "veg",
+   "gi": null
+  },
+  {
+   "id": "broccoli",
+   "en": "Broccoli",
+   "ar": "بروكلي",
+   "sec": "veg",
+   "gi": null
+  },
+  {
+   "id": "cauliflower",
+   "en": "Cauliflower",
+   "ar": "قرنبيط",
+   "sec": "veg",
+   "gi": null
+  },
+  {
+   "id": "zucchini",
+   "en": "Zucchini",
+   "ar": "كوسا",
+   "sec": "veg",
+   "gi": null
+  },
+  {
+   "id": "peppers",
+   "en": "Bell peppers",
+   "ar": "فلفل رومي",
+   "sec": "veg",
+   "gi": null
+  },
+  {
+   "id": "tomcuc",
+   "en": "Tomato and cucumber",
+   "ar": "طماطم وخيار",
+   "sec": "veg",
+   "gi": null
+  },
+  {
+   "id": "spinach",
+   "en": "Spinach",
+   "ar": "سبانخ",
+   "sec": "veg",
+   "gi": null
+  },
+  {
+   "id": "cabbage",
+   "en": "Cabbage",
+   "ar": "ملفوف",
+   "sec": "veg",
+   "gi": null
+  },
+  {
+   "id": "mushrooms",
+   "en": "Mushrooms",
+   "ar": "فطر",
+   "sec": "veg",
+   "gi": null
+  },
+  {
+   "id": "eggplant",
+   "en": "Eggplant",
+   "ar": "باذنجان",
+   "sec": "veg",
+   "gi": null
+  },
+  {
+   "id": "okra",
+   "en": "Okra",
+   "ar": "بامية",
+   "sec": "veg",
+   "gi": null
+  },
+  {
+   "id": "asparagus",
+   "en": "Asparagus",
+   "ar": "هليون",
+   "sec": "veg",
+   "gi": null
+  },
+  {
+   "id": "radish_lettuce",
+   "en": "Lettuce and radish",
+   "ar": "خس وفجل",
+   "sec": "veg",
+   "gi": null
+  },
+  {
+   "id": "oatmeal",
+   "en": "Oatmeal",
+   "ar": "شوفان",
+   "sec": "carb",
+   "gi": "oatmeal"
+  },
+  {
+   "id": "wg_bread",
+   "en": "100% whole grain bread",
+   "ar": "خبز الحبوب الكاملة 100%",
+   "sec": "carb",
+   "gi": "wg_bread"
+  },
+  {
+   "id": "apple",
+   "en": "Apple",
+   "ar": "تفاح",
+   "sec": "carb",
+   "gi": "apple"
+  },
+  {
+   "id": "pear",
+   "en": "Pear",
+   "ar": "كمثرى",
+   "sec": "carb",
+   "gi": "pear"
+  },
+  {
+   "id": "orange",
+   "en": "Orange",
+   "ar": "برتقال",
+   "sec": "carb",
+   "gi": "orange"
+  },
+  {
+   "id": "peach",
+   "en": "Peach",
+   "ar": "خوخ",
+   "sec": "carb",
+   "gi": "peach"
+  },
+  {
+   "id": "grapefruit",
+   "en": "Grapefruit",
+   "ar": "جريب فروت",
+   "sec": "carb",
+   "gi": "grapefruit"
+  },
+  {
+   "id": "yogurt",
+   "en": "Reduced-fat yogurt",
+   "ar": "زبادي قليل الدسم",
+   "sec": "carb",
+   "gi": "yogurt_fruit"
+  },
+  {
+   "id": "corn_tortilla",
+   "en": "Corn tortilla",
+   "ar": "تورتيلا الذرة",
+   "sec": "carb",
+   "gi": "corn_tortilla"
+  },
+  {
+   "id": "brown_rice",
+   "en": "Brown rice",
+   "ar": "أرز بني",
+   "sec": "carb",
+   "gi": "brown_rice"
+  },
+  {
+   "id": "spaghetti_wg",
+   "en": "Whole-grain spaghetti",
+   "ar": "سباغيتي كاملة الحبوب",
+   "sec": "carb",
+   "gi": "spaghetti_wg"
+  },
+  {
+   "id": "quinoa",
+   "en": "Quinoa",
+   "ar": "كينوا",
+   "sec": "carb",
+   "gi": "quinoa"
+  },
+  {
+   "id": "bulgur",
+   "en": "Bulgur",
+   "ar": "برغل",
+   "sec": "carb",
+   "gi": "bulgur"
+  },
+  {
+   "id": "barley",
+   "en": "Pearled barley",
+   "ar": "شعير مقشر",
+   "sec": "carb",
+   "gi": "barley"
+  },
+  {
+   "id": "lentils_c",
+   "en": "Lentils",
+   "ar": "عدس",
+   "sec": "carb",
+   "gi": "lentils"
+  },
+  {
+   "id": "kidney_c",
+   "en": "Kidney beans",
+   "ar": "فاصوليا حمراء",
+   "sec": "carb",
+   "gi": "kidney_beans"
+  },
+  {
+   "id": "milk",
+   "en": "Skim milk",
+   "ar": "حليب خالي الدسم",
+   "sec": "carb",
+   "gi": "milk_skim"
+  },
+  {
+   "id": "eggs",
+   "en": "Eggs",
+   "ar": "بيض",
+   "sec": "pro",
+   "gi": null
+  },
+  {
+   "id": "chicken",
+   "en": "Grilled chicken",
+   "ar": "دجاج مشوي",
+   "sec": "pro",
+   "gi": null
+  },
+  {
+   "id": "fish",
+   "en": "Baked fish",
+   "ar": "سمك مخبوز",
+   "sec": "pro",
+   "gi": null
+  },
+  {
+   "id": "tofu",
+   "en": "Tofu",
+   "ar": "توفو",
+   "sec": "pro",
+   "gi": null
+  },
+  {
+   "id": "turkey",
+   "en": "Turkey breast",
+   "ar": "صدر ديك رومي",
+   "sec": "pro",
+   "gi": null
+  },
+  {
+   "id": "black_beans_p",
+   "en": "Black beans",
+   "ar": "فاصوليا سوداء",
+   "sec": "pro",
+   "gi": null
+  },
+  {
+   "id": "chickpeas_p",
+   "en": "Chickpeas",
+   "ar": "حمص",
+   "sec": "pro",
+   "gi": null
+  },
+  {
+   "id": "cottage",
+   "en": "Low-fat cottage cheese",
+   "ar": "جبن قريش قليل الدسم",
+   "sec": "pro",
+   "gi": null
+  },
+  {
+   "id": "lean_beef",
+   "en": "Lean beef",
+   "ar": "لحم بقري قليل الدهن",
+   "sec": "pro",
+   "gi": null
+  }
+ ],
+ "days": [
+  {
+   "day": 1,
+   "b": {
+    "v": [
+     "tomcuc"
+    ],
+    "c": [
+     "wg_bread"
+    ],
+    "p": [
+     "eggs"
+    ]
+   },
+   "l": {
+    "v": [
+     "salad",
+     "peppers"
+    ],
+    "c": [
+     "brown_rice"
+    ],
+    "p": [
+     "tofu"
+    ]
+   },
+   "d": {
+    "v": [
+     "cauliflower",
+     "spinach"
+    ],
+    "c": [
+     "barley"
+    ],
+    "p": [
+     "chickpeas_p"
+    ]
+   }
+  },
+  {
+   "day": 2,
+   "b": {
+    "v": [
+     "spinach"
+    ],
+    "c": [
+     "orange"
+    ],
+    "p": [
+     "tofu"
+    ]
+   },
+   "l": {
+    "v": [
+     "green_beans",
+     "tomcuc"
+    ],
+    "c": [
+     "spaghetti_wg"
+    ],
+    "p": [
+     "turkey"
+    ]
+   },
+   "d": {
+    "v": [
+     "peppers",
+     "eggplant"
+    ],
+    "c": [
+     "lentils_c"
+    ],
+    "p": [
+     "lean_beef"
+    ]
+   }
+  },
+  {
+   "day": 3,
+   "b": {
+    "v": [
+     "peppers"
+    ],
+    "c": [
+     "peach"
+    ],
+    "p": [
+     "cottage"
+    ]
+   },
+   "l": {
+    "v": [
+     "broccoli",
+     "spinach"
+    ],
+    "c": [
+     "quinoa"
+    ],
+    "p": [
+     "black_beans_p"
+    ]
+   },
+   "d": {
+    "v": [
+     "spinach",
+     "radish_lettuce"
+    ],
+    "c": [
+     "kidney_c"
+    ],
+    "p": [
+     "eggs"
+    ]
+   }
+  },
+  {
+   "day": 4,
+   "b": {
+    "v": [
+     "mushrooms"
+    ],
+    "c": [
+     "apple"
+    ],
+    "p": [
+     "eggs"
+    ]
+   },
+   "l": {
+    "v": [
+     "cauliflower",
+     "cabbage"
+    ],
+    "c": [
+     "bulgur"
+    ],
+    "p": [
+     "chickpeas_p"
+    ]
+   },
+   "d": {
+    "v": [
+     "mushrooms",
+     "broccoli"
+    ],
+    "c": [
+     "corn_tortilla"
+    ],
+    "p": [
+     "fish"
+    ]
+   }
+  },
+  {
+   "day": 5,
+   "b": {
+    "v": [
+     "radish_lettuce"
+    ],
+    "c": [
+     "yogurt"
+    ],
+    "p": [
+     "turkey"
+    ]
+   },
+   "l": {
+    "v": [
+     "zucchini",
+     "mushrooms"
+    ],
+    "c": [
+     "barley"
+    ],
+    "p": [
+     "lean_beef"
+    ]
+   },
+   "d": {
+    "v": [
+     "okra",
+     "peppers"
+    ],
+    "c": [
+     "wg_bread"
+    ],
+    "p": [
+     "chicken"
+    ]
+   }
+  },
+  {
+   "day": 6,
+   "b": {
+    "v": [
+     "tomcuc"
+    ],
+    "c": [
+     "oatmeal"
+    ],
+    "p": [
+     "tofu"
+    ]
+   },
+   "l": {
+    "v": [
+     "peppers",
+     "eggplant"
+    ],
+    "c": [
+     "lentils_c"
+    ],
+    "p": [
+     "eggs"
+    ]
+   },
+   "d": {
+    "v": [
+     "radish_lettuce",
+     "cabbage"
+    ],
+    "c": [
+     "brown_rice"
+    ],
+    "p": [
+     "tofu"
+    ]
+   }
+  },
+  {
+   "day": 7,
+   "b": {
+    "v": [
+     "spinach"
+    ],
+    "c": [
+     "pear"
+    ],
+    "p": [
+     "cottage"
+    ]
+   },
+   "l": {
+    "v": [
+     "tomcuc",
+     "okra"
+    ],
+    "c": [
+     "kidney_c"
+    ],
+    "p": [
+     "fish"
+    ]
+   },
+   "d": {
+    "v": [
+     "green_beans",
+     "okra"
+    ],
+    "c": [
+     "spaghetti_wg"
+    ],
+    "p": [
+     "chickpeas_p"
+    ]
+   }
+  },
+  {
+   "day": 8,
+   "b": {
+    "v": [
+     "peppers"
+    ],
+    "c": [
+     "corn_tortilla"
+    ],
+    "p": [
+     "eggs"
+    ]
+   },
+   "l": {
+    "v": [
+     "spinach",
+     "asparagus"
+    ],
+    "c": [
+     "corn_tortilla"
+    ],
+    "p": [
+     "chicken"
+    ]
+   },
+   "d": {
+    "v": [
+     "cauliflower",
+     "salad"
+    ],
+    "c": [
+     "quinoa"
+    ],
+    "p": [
+     "turkey"
+    ]
+   }
+  },
+  {
+   "day": 9,
+   "b": {
+    "v": [
+     "mushrooms"
+    ],
+    "c": [
+     "wg_bread"
+    ],
+    "p": [
+     "turkey"
+    ]
+   },
+   "l": {
+    "v": [
+     "cabbage",
+     "radish_lettuce"
+    ],
+    "c": [
+     "wg_bread"
+    ],
+    "p": [
+     "tofu"
+    ]
+   },
+   "d": {
+    "v": [
+     "peppers",
+     "cauliflower"
+    ],
+    "c": [
+     "bulgur"
+    ],
+    "p": [
+     "fish"
+    ]
+   }
+  },
+  {
+   "day": 10,
+   "b": {
+    "v": [
+     "radish_lettuce"
+    ],
+    "c": [
+     "orange"
+    ],
+    "p": [
+     "eggs"
+    ]
+   },
+   "l": {
+    "v": [
+     "mushrooms",
+     "salad"
+    ],
+    "c": [
+     "brown_rice"
+    ],
+    "p": [
+     "chickpeas_p"
+    ]
+   },
+   "d": {
+    "v": [
+     "spinach",
+     "tomcuc"
+    ],
+    "c": [
+     "barley"
+    ],
+    "p": [
+     "chicken"
+    ]
+   }
+  },
+  {
+   "day": 11,
+   "b": {
+    "v": [
+     "tomcuc"
+    ],
+    "c": [
+     "peach"
+    ],
+    "p": [
+     "cottage"
+    ]
+   },
+   "l": {
+    "v": [
+     "eggplant",
+     "green_beans"
+    ],
+    "c": [
+     "spaghetti_wg"
+    ],
+    "p": [
+     "turkey"
+    ]
+   },
+   "d": {
+    "v": [
+     "mushrooms",
+     "eggplant"
+    ],
+    "c": [
+     "lentils_c"
+    ],
+    "p": [
+     "fish"
+    ]
+   }
+  },
+  {
+   "day": 12,
+   "b": {
+    "v": [
+     "spinach"
+    ],
+    "c": [
+     "apple"
+    ],
+    "p": [
+     "eggs"
+    ]
+   },
+   "l": {
+    "v": [
+     "okra",
+     "broccoli"
+    ],
+    "c": [
+     "quinoa"
+    ],
+    "p": [
+     "fish"
+    ]
+   },
+   "d": {
+    "v": [
+     "okra",
+     "asparagus"
+    ],
+    "c": [
+     "kidney_c"
+    ],
+    "p": [
+     "tofu"
+    ]
+   }
+  },
+  {
+   "day": 13,
+   "b": {
+    "v": [
+     "peppers"
+    ],
+    "c": [
+     "yogurt"
+    ],
+    "p": [
+     "turkey"
+    ]
+   },
+   "l": {
+    "v": [
+     "asparagus",
+     "cauliflower"
+    ],
+    "c": [
+     "bulgur"
+    ],
+    "p": [
+     "chicken"
+    ]
+   },
+   "d": {
+    "v": [
+     "radish_lettuce",
+     "green_beans"
+    ],
+    "c": [
+     "corn_tortilla"
+    ],
+    "p": [
+     "turkey"
+    ]
+   }
+  },
+  {
+   "day": 14,
+   "b": {
+    "v": [
+     "mushrooms"
+    ],
+    "c": [
+     "oatmeal"
+    ],
+    "p": [
+     "eggs"
+    ]
+   },
+   "l": {
+    "v": [
+     "radish_lettuce",
+     "zucchini"
+    ],
+    "c": [
+     "barley"
+    ],
+    "p": [
+     "fish"
+    ]
+   },
+   "d": {
+    "v": [
+     "green_beans",
+     "zucchini"
+    ],
+    "c": [
+     "wg_bread"
+    ],
+    "p": [
+     "black_beans_p"
+    ]
+   }
+  },
+  {
+   "day": 15,
+   "b": {
+    "v": [
+     "tomcuc"
+    ],
+    "c": [
+     "oatmeal"
+    ],
+    "p": [
+     "eggs"
+    ]
+   },
+   "l": {
+    "v": [
+     "salad",
+     "peppers"
+    ],
+    "c": [
+     "corn_tortilla"
+    ],
+    "p": [
+     "fish"
+    ]
+   },
+   "d": {
+    "v": [
+     "cauliflower",
+     "mushrooms"
+    ],
+    "c": [
+     "quinoa"
+    ],
+    "p": [
+     "chickpeas_p"
+    ]
+   }
+  },
+  {
+   "day": 16,
+   "b": {
+    "v": [
+     "radish_lettuce"
+    ],
+    "c": [
+     "wg_bread"
+    ],
+    "p": [
+     "cottage"
+    ]
+   },
+   "l": {
+    "v": [
+     "green_beans",
+     "tomcuc"
+    ],
+    "c": [
+     "brown_rice"
+    ],
+    "p": [
+     "black_beans_p"
+    ]
+   },
+   "d": {
+    "v": [
+     "zucchini",
+     "eggplant"
+    ],
+    "c": [
+     "bulgur"
+    ],
+    "p": [
+     "chicken"
+    ]
+   }
+  },
+  {
+   "day": 17,
+   "b": {
+    "v": [
+     "peppers"
+    ],
+    "c": [
+     "apple"
+    ],
+    "p": [
+     "eggs"
+    ]
+   },
+   "l": {
+    "v": [
+     "broccoli",
+     "spinach"
+    ],
+    "c": [
+     "spaghetti_wg"
+    ],
+    "p": [
+     "fish"
+    ]
+   },
+   "d": {
+    "v": [
+     "peppers",
+     "okra"
+    ],
+    "c": [
+     "barley"
+    ],
+    "p": [
+     "turkey"
+    ]
+   }
+  },
+  {
+   "day": 18,
+   "b": {
+    "v": [
+     "spinach"
+    ],
+    "c": [
+     "pear"
+    ],
+    "p": [
+     "cottage"
+    ]
+   },
+   "l": {
+    "v": [
+     "cauliflower",
+     "cabbage"
+    ],
+    "c": [
+     "quinoa"
+    ],
+    "p": [
+     "tofu"
+    ]
+   },
+   "d": {
+    "v": [
+     "tomcuc",
+     "asparagus"
+    ],
+    "c": [
+     "lentils_c"
+    ],
+    "p": [
+     "cottage"
+    ]
+   }
+  },
+  {
+   "day": 19,
+   "b": {
+    "v": [
+     "tomcuc"
+    ],
+    "c": [
+     "orange"
+    ],
+    "p": [
+     "eggs"
+    ]
+   },
+   "l": {
+    "v": [
+     "zucchini",
+     "mushrooms"
+    ],
+    "c": [
+     "bulgur"
+    ],
+    "p": [
+     "chickpeas_p"
+    ]
+   },
+   "d": {
+    "v": [
+     "spinach",
+     "radish_lettuce"
+    ],
+    "c": [
+     "kidney_c"
+    ],
+    "p": [
+     "fish"
+    ]
+   }
+  },
+  {
+   "day": 20,
+   "b": {
+    "v": [
+     "radish_lettuce"
+    ],
+    "c": [
+     "peach"
+    ],
+    "p": [
+     "cottage"
+    ]
+   },
+   "l": {
+    "v": [
+     "peppers",
+     "eggplant"
+    ],
+    "c": [
+     "barley"
+    ],
+    "p": [
+     "chicken"
+    ]
+   },
+   "d": {
+    "v": [
+     "cabbage",
+     "salad"
+    ],
+    "c": [
+     "corn_tortilla"
+    ],
+    "p": [
+     "black_beans_p"
+    ]
+   }
+  },
+  {
+   "day": 21,
+   "b": {
+    "v": [
+     "peppers"
+    ],
+    "c": [
+     "grapefruit"
+    ],
+    "p": [
+     "eggs"
+    ]
+   },
+   "l": {
+    "v": [
+     "tomcuc",
+     "okra"
+    ],
+    "c": [
+     "lentils_c"
+    ],
+    "p": [
+     "fish"
+    ]
+   },
+   "d": {
+    "v": [
+     "mushrooms",
+     "green_beans"
+    ],
+    "c": [
+     "brown_rice"
+    ],
+    "p": [
+     "lean_beef"
+    ]
+   }
+  },
+  {
+   "day": 22,
+   "b": {
+    "v": [
+     "spinach"
+    ],
+    "c": [
+     "yogurt"
+    ],
+    "p": [
+     "cottage"
+    ]
+   },
+   "l": {
+    "v": [
+     "spinach",
+     "asparagus"
+    ],
+    "c": [
+     "kidney_c"
+    ],
+    "p": [
+     "cottage"
+    ]
+   },
+   "d": {
+    "v": [
+     "eggplant",
+     "broccoli"
+    ],
+    "c": [
+     "spaghetti_wg"
+    ],
+    "p": [
+     "tofu"
+    ]
+   }
+  },
+  {
+   "day": 23,
+   "b": {
+    "v": [
+     "tomcuc"
+    ],
+    "c": [
+     "milk"
+    ],
+    "p": [
+     "eggs"
+    ]
+   },
+   "l": {
+    "v": [
+     "cabbage",
+     "radish_lettuce"
+    ],
+    "c": [
+     "corn_tortilla"
+    ],
+    "p": [
+     "fish"
+    ]
+   },
+   "d": {
+    "v": [
+     "okra",
+     "cauliflower"
+    ],
+    "c": [
+     "quinoa"
+    ],
+    "p": [
+     "tofu"
+    ]
+   }
+  },
+  {
+   "day": 24,
+   "b": {
+    "v": [
+     "radish_lettuce"
+    ],
+    "c": [
+     "oatmeal"
+    ],
+    "p": [
+     "cottage"
+    ]
+   },
+   "l": {
+    "v": [
+     "mushrooms",
+     "salad"
+    ],
+    "c": [
+     "brown_rice"
+    ],
+    "p": [
+     "black_beans_p"
+    ]
+   },
+   "d": {
+    "v": [
+     "asparagus",
+     "zucchini"
+    ],
+    "c": [
+     "bulgur"
+    ],
+    "p": [
+     "chicken"
+    ]
+   }
+  },
+  {
+   "day": 25,
+   "b": {
+    "v": [
+     "peppers"
+    ],
+    "c": [
+     "wg_bread"
+    ],
+    "p": [
+     "eggs"
+    ]
+   },
+   "l": {
+    "v": [
+     "eggplant",
+     "green_beans"
+    ],
+    "c": [
+     "spaghetti_wg"
+    ],
+    "p": [
+     "fish"
+    ]
+   },
+   "d": {
+    "v": [
+     "radish_lettuce",
+     "peppers"
+    ],
+    "c": [
+     "barley"
+    ],
+    "p": [
+     "turkey"
+    ]
+   }
+  },
+  {
+   "day": 26,
+   "b": {
+    "v": [
+     "spinach"
+    ],
+    "c": [
+     "apple"
+    ],
+    "p": [
+     "cottage"
+    ]
+   },
+   "l": {
+    "v": [
+     "okra",
+     "broccoli"
+    ],
+    "c": [
+     "quinoa"
+    ],
+    "p": [
+     "tofu"
+    ]
+   },
+   "d": {
+    "v": [
+     "salad",
+     "tomcuc"
+    ],
+    "c": [
+     "lentils_c"
+    ],
+    "p": [
+     "cottage"
+    ]
+   }
+  },
+  {
+   "day": 27,
+   "b": {
+    "v": [
+     "tomcuc"
+    ],
+    "c": [
+     "pear"
+    ],
+    "p": [
+     "eggs"
+    ]
+   },
+   "l": {
+    "v": [
+     "asparagus",
+     "cauliflower"
+    ],
+    "c": [
+     "bulgur"
+    ],
+    "p": [
+     "chickpeas_p"
+    ]
+   },
+   "d": {
+    "v": [
+     "green_beans",
+     "spinach"
+    ],
+    "c": [
+     "kidney_c"
+    ],
+    "p": [
+     "fish"
+    ]
+   }
+  },
+  {
+   "day": 28,
+   "b": {
+    "v": [
+     "radish_lettuce"
+    ],
+    "c": [
+     "orange"
+    ],
+    "p": [
+     "cottage"
+    ]
+   },
+   "l": {
+    "v": [
+     "radish_lettuce",
+     "zucchini"
+    ],
+    "c": [
+     "barley"
+    ],
+    "p": [
+     "chicken"
+    ]
+   },
+   "d": {
+    "v": [
+     "broccoli",
+     "cabbage"
+    ],
+    "c": [
+     "corn_tortilla"
+    ],
+    "p": [
+     "black_beans_p"
+    ]
+   }
+  }
+ ]
 }

@@ -42,7 +42,7 @@ class _PlansPageState extends State<PlansPage> {
                       Row(children: [
                         Text('${S.t('dayN')} ${d.day}', key: Key('day_${d.day}'), style: t.titleMedium),
                         const Spacer(),
-                        if (d.day == 1 || d.day == 8) Text('${S.t('weekN')} ${d.day == 1 ? 1 : 2}', style: t.bodySmall),
+                        if ((d.day - 1) % 7 == 0) Text('${S.t('weekN')} ${((d.day - 1) / 7).floor() + 1}', style: t.bodySmall),
                       ]),
                       const SizedBox(height: 4),
                       for (final e in [(S.t('breakfast'), d.b), (S.t('lunch'), d.l), (S.t('dinner'), d.d)])
@@ -91,7 +91,7 @@ class _ShoppingPageState extends State<ShoppingPage> {
       appBar: AppBar(title: Text(S.t('shopping'))),
       body: ListView(padding: const EdgeInsets.all(12), children: [
         Wrap(spacing: 6, children: [
-          for (final w in [1, 2]) ChoiceChip(key: Key('week_$w'), label: Text('${S.t('weekN')} $w'), selected: _week == w, onSelected: (_) => setState(() => _week = w)),
+          for (final w in [for (var i = 1; i <= (widget.plan.days.length + 6) ~/ 7; i++) i]) ChoiceChip(key: Key('week_$w'), label: Text('${S.t('weekN')} $w'), selected: _week == w, onSelected: (_) => setState(() => _week = w)),
         ]),
         Text(S.t('shopNote'), style: t.bodySmall),
         section('veg', S.t('secVeg')),
