@@ -2,7 +2,9 @@
 
 Flutter app (English and Arabic): plate method builder, 28-day meal plans with shopping lists, glycemic index table, weight and activity log.
 
-**Status: leaner-than-ideal v1.2 (guide thickened from 6 to 11 sections, same foods and plans). Nothing published.**
+**Status: v1.3 (guide 11 -> 13 sections, +2 original EN+AR: eating out with prediabetes, reading labels; fixed 28-day plan labels that still said 14-day). Nothing published.**
+
+> **tools/gen_data.py regenerates stale pre-v1.2 assets (14-day plan).** Extra guide sections live in `tools/extra_guide.json`; the 28-day `assets/pre/plan.json` is the source of truth. Do not run the generator without restoring the plan afterward.
 
 ## What is in it
 - Plate builder: half nonstarchy vegetables, one quarter carb foods, one quarter protein (40 foods to tap)

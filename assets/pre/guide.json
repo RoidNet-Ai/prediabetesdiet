@@ -1,134 +1,158 @@
 [
- {
-  "id": "what",
-  "src": "CDC-P",
-  "title": {
-   "en": "What prediabetes is",
-   "ar": "ما هو ما قبل السكري"
+  {
+    "id": "what",
+    "src": "CDC-P",
+    "title": {
+      "en": "What prediabetes is",
+      "ar": "ما هو ما قبل السكري"
+    },
+    "body": {
+      "en": "With prediabetes, blood sugar levels are higher than normal but not high enough for a type 2 diabetes diagnosis. You can have it for years without clear symptoms, so it often goes unnoticed until problems such as type 2 diabetes appear. A simple blood sugar test shows whether you have it: ask your doctor if you should be tested.",
+      "ar": "في مرحلة ما قبل السكري يكون سكر الدم أعلى من الطبيعي لكنه ليس مرتفعاً بما يكفي لتشخيص السكري من النوع 2. قد تعيش معه سنوات دون أعراض واضحة، فيمر غالباً دون ملاحظة حتى تظهر مشكلات مثل السكري من النوع 2. يكشف اختبار بسيط لسكر الدم وجوده: اسأل طبيبك هل يجب أن تُفحص."
+    }
   },
-  "body": {
-   "en": "With prediabetes, blood sugar levels are higher than normal but not high enough for a type 2 diabetes diagnosis. You can have it for years without clear symptoms, so it often goes unnoticed until problems such as type 2 diabetes appear. A simple blood sugar test shows whether you have it: ask your doctor if you should be tested.",
-   "ar": "في مرحلة ما قبل السكري يكون سكر الدم أعلى من الطبيعي لكنه ليس مرتفعاً بما يكفي لتشخيص السكري من النوع 2. قد تعيش معه سنوات دون أعراض واضحة، فيمر غالباً دون ملاحظة حتى تظهر مشكلات مثل السكري من النوع 2. يكشف اختبار بسيط لسكر الدم وجوده: اسأل طبيبك هل يجب أن تُفحص."
-  }
- },
- {
-  "id": "plate",
-  "src": "NIDDK-H",
-  "title": {
-   "en": "The plate method",
-   "ar": "طريقة الطبق"
+  {
+    "id": "plate",
+    "src": "NIDDK-H",
+    "title": {
+      "en": "The plate method",
+      "ar": "طريقة الطبق"
+    },
+    "body": {
+      "en": "The plate method helps you control portions without counting or measuring. Use a 9-inch plate. Fill half with nonstarchy vegetables such as leafy greens, peppers, carrots or green beans. Fill one quarter with carb foods that are high in fiber, such as brown rice, whole grains, beans or fruit. Fill one quarter with protein foods such as lean meat, fish, dairy, tofu or other soy products. Add water or another zero-calorie drink. If you are not taking insulin, you may not need to count carbs when you use the plate method.",
+      "ar": "تساعدك طريقة الطبق على ضبط الحصص دون عدّ أو قياس. استخدم طبقاً قطره 9 بوصات. املأ نصفه بخضار غير نشوية مثل الورقيات والفلفل والجزر والفاصوليا الخضراء. املأ ربعه بأطعمة كربوهيدرات غنية بالألياف مثل الأرز البني والحبوب الكاملة والبقوليات والفاكهة. املأ ربعه بأطعمة بروتينية مثل اللحم قليل الدهن والسمك والألبان والتوفو ومنتجات الصويا. أضف الماء أو مشروباً خالياً من السعرات. إذا كنت لا تستخدم الإنسولين فقد لا تحتاج إلى عدّ الكربوهيدرات مع طريقة الطبق."
+    }
   },
-  "body": {
-   "en": "The plate method helps you control portions without counting or measuring. Use a 9-inch plate. Fill half with nonstarchy vegetables such as leafy greens, peppers, carrots or green beans. Fill one quarter with carb foods that are high in fiber, such as brown rice, whole grains, beans or fruit. Fill one quarter with protein foods such as lean meat, fish, dairy, tofu or other soy products. Add water or another zero-calorie drink. If you are not taking insulin, you may not need to count carbs when you use the plate method.",
-   "ar": "تساعدك طريقة الطبق على ضبط الحصص دون عدّ أو قياس. استخدم طبقاً قطره 9 بوصات. املأ نصفه بخضار غير نشوية مثل الورقيات والفلفل والجزر والفاصوليا الخضراء. املأ ربعه بأطعمة كربوهيدرات غنية بالألياف مثل الأرز البني والحبوب الكاملة والبقوليات والفاكهة. املأ ربعه بأطعمة بروتينية مثل اللحم قليل الدهن والسمك والألبان والتوفو ومنتجات الصويا. أضف الماء أو مشروباً خالياً من السعرات. إذا كنت لا تستخدم الإنسولين فقد لا تحتاج إلى عدّ الكربوهيدرات مع طريقة الطبق."
-  }
- },
- {
-  "id": "carbs",
-  "src": "CDC-M",
-  "title": {
-   "en": "Which foods count as carbs",
-   "ar": "ما الأطعمة التي تُعد كربوهيدرات"
+  {
+    "id": "carbs",
+    "src": "CDC-M",
+    "title": {
+      "en": "Which foods count as carbs",
+      "ar": "ما الأطعمة التي تُعد كربوهيدرات"
+    },
+    "body": {
+      "en": "Carbohydrates raise blood sugar. How fast they do depends on the food and on what you eat it with; for example, fruit juice raises blood sugar faster than a whole piece of fruit. Foods higher in carbs include grains, starchy vegetables such as potatoes and peas, rice, pasta, beans, fruit and yogurt. A cup of milk also counts as a carb food. Eating about the same amount of carbs at each meal can help. A meal plan with fewer added sugars and refined grains, such as white bread, rice and pasta, is part of the advice.",
+      "ar": "ترفع الكربوهيدرات سكر الدم، وتختلف سرعة ذلك حسب الطعام وما تأكله معه؛ فمثلاً يرفع عصير الفاكهة سكر الدم أسرع من حبة الفاكهة كاملة. من الأطعمة الأعلى كربوهيدرات: الحبوب والخضار النشوية كالبطاطس والبازلاء والأرز والمعكرونة والبقوليات والفاكهة والزبادي. كوب الحليب يُعد أيضاً طعاماً كربوهيدراتياً. قد يفيد تناول كمية متقاربة من الكربوهيدرات في كل وجبة. ومن النصائح خطة وجبات بسكريات مضافة أقل وحبوب مكررة أقل مثل الخبز الأبيض والأرز والمعكرونة."
+    }
   },
-  "body": {
-   "en": "Carbohydrates raise blood sugar. How fast they do depends on the food and on what you eat it with; for example, fruit juice raises blood sugar faster than a whole piece of fruit. Foods higher in carbs include grains, starchy vegetables such as potatoes and peas, rice, pasta, beans, fruit and yogurt. A cup of milk also counts as a carb food. Eating about the same amount of carbs at each meal can help. A meal plan with fewer added sugars and refined grains, such as white bread, rice and pasta, is part of the advice.",
-   "ar": "ترفع الكربوهيدرات سكر الدم، وتختلف سرعة ذلك حسب الطعام وما تأكله معه؛ فمثلاً يرفع عصير الفاكهة سكر الدم أسرع من حبة الفاكهة كاملة. من الأطعمة الأعلى كربوهيدرات: الحبوب والخضار النشوية كالبطاطس والبازلاء والأرز والمعكرونة والبقوليات والفاكهة والزبادي. كوب الحليب يُعد أيضاً طعاماً كربوهيدراتياً. قد يفيد تناول كمية متقاربة من الكربوهيدرات في كل وجبة. ومن النصائح خطة وجبات بسكريات مضافة أقل وحبوب مكررة أقل مثل الخبز الأبيض والأرز والمعكرونة."
-  }
- },
- {
-  "id": "move",
-  "src": "CDC-P",
-  "title": {
-   "en": "Weight and activity",
-   "ar": "الوزن والنشاط"
+  {
+    "id": "move",
+    "src": "CDC-P",
+    "title": {
+      "en": "Weight and activity",
+      "ar": "الوزن والنشاط"
+    },
+    "body": {
+      "en": "CDC says two changes can help lower the risk of type 2 diabetes with prediabetes: losing a small amount of weight if you have overweight, and regular physical activity. A small amount of weight loss means around 5% to 7% of your body weight, about 10 to 14 pounds for a 200-pound person. Regular activity means at least 150 minutes a week of brisk walking or a similar activity, for example 30 minutes a day, 5 days a week. CDC adds that its National Diabetes Prevention Program can lower the risk of type 2 diabetes by 58% (71% if you are over 60). The Log tab tracks both numbers.",
+      "ar": "تقول CDC إن تغييرين قد يساعدان في خفض خطر السكري من النوع 2 مع ما قبل السكري: خسارة قدر صغير من الوزن عند زيادة الوزن، والنشاط البدني المنتظم. القدر الصغير يعني نحو 5% إلى 7% من وزن الجسم، أي نحو 10 إلى 14 رطلاً لمن يزن 200 رطل. والنشاط المنتظم يعني 150 دقيقة أسبوعياً على الأقل من المشي السريع أو نشاط مماثل، مثلاً 30 دقيقة يومياً 5 أيام. وتضيف CDC أن برنامجها الوطني للوقاية من السكري يمكن أن يخفض الخطر بنسبة 58% (71% فوق سن 60). يتابع تبويب السجل الرقمين."
+    }
   },
-  "body": {
-   "en": "CDC says two changes can help lower the risk of type 2 diabetes with prediabetes: losing a small amount of weight if you have overweight, and regular physical activity. A small amount of weight loss means around 5% to 7% of your body weight, about 10 to 14 pounds for a 200-pound person. Regular activity means at least 150 minutes a week of brisk walking or a similar activity, for example 30 minutes a day, 5 days a week. CDC adds that its National Diabetes Prevention Program can lower the risk of type 2 diabetes by 58% (71% if you are over 60). The Log tab tracks both numbers.",
-   "ar": "تقول CDC إن تغييرين قد يساعدان في خفض خطر السكري من النوع 2 مع ما قبل السكري: خسارة قدر صغير من الوزن عند زيادة الوزن، والنشاط البدني المنتظم. القدر الصغير يعني نحو 5% إلى 7% من وزن الجسم، أي نحو 10 إلى 14 رطلاً لمن يزن 200 رطل. والنشاط المنتظم يعني 150 دقيقة أسبوعياً على الأقل من المشي السريع أو نشاط مماثل، مثلاً 30 دقيقة يومياً 5 أيام. وتضيف CDC أن برنامجها الوطني للوقاية من السكري يمكن أن يخفض الخطر بنسبة 58% (71% فوق سن 60). يتابع تبويب السجل الرقمين."
-  }
- },
- {
-  "id": "gi",
-  "src": "GI",
-  "title": {
-   "en": "Glycemic index",
-   "ar": "المؤشر الجلايسيمي"
+  {
+    "id": "gi",
+    "src": "GI",
+    "title": {
+      "en": "Glycemic index",
+      "ar": "المؤشر الجلايسيمي"
+    },
+    "body": {
+      "en": "The glycemic index (GI) ranks foods by how slowly or quickly they raise blood glucose, with glucose = 100. Low GI is 55 or less, high GI is 70 or more, and 56 to 69 is in between. Glycemic load (GL) also takes the serving size into account. Harvard Health advises choosing low-GI foods instead of high-GI ones and going easy on those in between. GI values vary with how a food is grown, cooked and eaten, so the table is a guide, not a promise. The table in this app is a list of 80 foods from Harvard Health, which draws on the international GI tables.",
+      "ar": "يرتّب المؤشر الجلايسيمي (GI) الأطعمة حسب بطء أو سرعة رفعها لسكر الدم، والجلوكوز = 100. المنخفض 55 أو أقل، والمرتفع 70 أو أكثر، وما بين 56 و69 متوسط. أما الحمل الجلايسيمي (GL) فيأخذ حجم الحصة في الحسبان. تنصح Harvard Health باختيار الأطعمة منخفضة المؤشر بدل مرتفعته والتخفيف من المتوسطة. تختلف القيم حسب زراعة الطعام وطهيه وطريقة تناوله، فالجدول دليل وليس وعداً. جدول التطبيق قائمة من 80 طعاماً من Harvard Health المستندة إلى الجداول الدولية للمؤشر."
+    }
   },
-  "body": {
-   "en": "The glycemic index (GI) ranks foods by how slowly or quickly they raise blood glucose, with glucose = 100. Low GI is 55 or less, high GI is 70 or more, and 56 to 69 is in between. Glycemic load (GL) also takes the serving size into account. Harvard Health advises choosing low-GI foods instead of high-GI ones and going easy on those in between. GI values vary with how a food is grown, cooked and eaten, so the table is a guide, not a promise. The table in this app is a list of 80 foods from Harvard Health, which draws on the international GI tables.",
-   "ar": "يرتّب المؤشر الجلايسيمي (GI) الأطعمة حسب بطء أو سرعة رفعها لسكر الدم، والجلوكوز = 100. المنخفض 55 أو أقل، والمرتفع 70 أو أكثر، وما بين 56 و69 متوسط. أما الحمل الجلايسيمي (GL) فيأخذ حجم الحصة في الحسبان. تنصح Harvard Health باختيار الأطعمة منخفضة المؤشر بدل مرتفعته والتخفيف من المتوسطة. تختلف القيم حسب زراعة الطعام وطهيه وطريقة تناوله، فالجدول دليل وليس وعداً. جدول التطبيق قائمة من 80 طعاماً من Harvard Health المستندة إلى الجداول الدولية للمؤشر."
-  }
- },
- {
-  "id": "risk",
-  "src": "CDC-R",
-  "title": {
-   "en": "Who is at risk (CDC)",
-   "ar": "من هم المعرضون للخطر (CDC)"
+  {
+    "id": "risk",
+    "src": "CDC-R",
+    "title": {
+      "en": "Who is at risk (CDC)",
+      "ar": "من هم المعرضون للخطر (CDC)"
+    },
+    "body": {
+      "en": "CDC says prediabetes and type 2 diabetes share almost all risk factors: overweight or obesity; age 45 or older; a parent or sibling with type 2 diabetes; being physically active less than 3 times a week; non-alcoholic fatty liver disease; ever having gestational diabetes or a baby over 9 pounds; and being African American, Hispanic or Latino, American Indian, Alaska Native, or in some Pacific Islander and Asian American groups. Having prediabetes is itself a risk factor for type 2.\n\nNIDDK's page lists age 35 or older for insulin resistance and prediabetes, a different cut-off from CDC's 45 for type 2. Both are shown as published.\n\nSome risks, such as family history and age, cannot be changed. Others, such as activity, can.",
+      "ar": "تقول CDC إن ما قبل السكري والسكري من النوع الثاني يتشاركان معظم عوامل الخطر: زيادة الوزن أو السمنة؛ عمر 45 فأكثر؛ أحد الوالدين أو الأشقاء مصاب بالسكري من النوع الثاني؛ النشاط البدني أقل من 3 مرات أسبوعياً؛ الكبد الدهني غير الكحولي؛ سكري الحمل سابقاً أو ولادة طفل فوق 9 أرطال؛ والانتماء إلى جماعات معينة (أمريكيون من أصل أفريقي أو لاتيني أو هنود أمريكيون أو سكان ألاسكا الأصليون وبعض جماعات سكان جزر المحيط الهادئ والآسيويين الأمريكيين). ووجود ما قبل السكري عامل خطر بحد ذاته للنوع الثاني.\n\nوتذكر صفحة NIDDK عمر 35 فأكثر لمقاومة الإنسولين وما قبل السكري، وهو حد مختلف عن 45 عند CDC للنوع الثاني. ويُعرض الاثنان كما نُشرا.\n\nبعض الأخطار لا يمكن تغييرها كالتاريخ العائلي والعمر. وبعضها يمكن كالنشاط."
+    }
   },
-  "body": {
-   "en": "CDC says prediabetes and type 2 diabetes share almost all risk factors: overweight or obesity; age 45 or older; a parent or sibling with type 2 diabetes; being physically active less than 3 times a week; non-alcoholic fatty liver disease; ever having gestational diabetes or a baby over 9 pounds; and being African American, Hispanic or Latino, American Indian, Alaska Native, or in some Pacific Islander and Asian American groups. Having prediabetes is itself a risk factor for type 2.\n\nNIDDK's page lists age 35 or older for insulin resistance and prediabetes, a different cut-off from CDC's 45 for type 2. Both are shown as published.\n\nSome risks, such as family history and age, cannot be changed. Others, such as activity, can.",
-   "ar": "تقول CDC إن ما قبل السكري والسكري من النوع الثاني يتشاركان معظم عوامل الخطر: زيادة الوزن أو السمنة؛ عمر 45 فأكثر؛ أحد الوالدين أو الأشقاء مصاب بالسكري من النوع الثاني؛ النشاط البدني أقل من 3 مرات أسبوعياً؛ الكبد الدهني غير الكحولي؛ سكري الحمل سابقاً أو ولادة طفل فوق 9 أرطال؛ والانتماء إلى جماعات معينة (أمريكيون من أصل أفريقي أو لاتيني أو هنود أمريكيون أو سكان ألاسكا الأصليون وبعض جماعات سكان جزر المحيط الهادئ والآسيويين الأمريكيين). ووجود ما قبل السكري عامل خطر بحد ذاته للنوع الثاني.\n\nوتذكر صفحة NIDDK عمر 35 فأكثر لمقاومة الإنسولين وما قبل السكري، وهو حد مختلف عن 45 عند CDC للنوع الثاني. ويُعرض الاثنان كما نُشرا.\n\nبعض الأخطار لا يمكن تغييرها كالتاريخ العائلي والعمر. وبعضها يمكن كالنشاط."
-  }
- },
- {
-  "id": "tests",
-  "src": "NIDDK-I",
-  "title": {
-   "en": "Tests: what the numbers mean",
-   "ar": "الفحوص: ماذا تعني الأرقام"
+  {
+    "id": "tests",
+    "src": "NIDDK-I",
+    "title": {
+      "en": "Tests: what the numbers mean",
+      "ar": "الفحوص: ماذا تعني الأرقام"
+    },
+    "body": {
+      "en": "NIDDK says people with insulin resistance and prediabetes usually have no symptoms, so testing is how you find out. It lists three tests and the prediabetes range: A1C 5.7% to 6.4% (average blood glucose over about 3 months); fasting plasma glucose 100 to 125 mg/dL; and, less often, an oral glucose tolerance test 140 to 199 mg/dL.\n\nNIDDK notes that in people with certain health conditions the A1C test may miss prediabetes. Only a health professional can diagnose prediabetes. This app has no test calculator.",
+      "ar": "تقول NIDDK إن من لديهم مقاومة الإنسولين وما قبل السكري لا تظهر عليهم أعراض عادة، لذا فالفحص هو الطريق لمعرفة ذلك. وتذكر ثلاثة فحوص ونطاق ما قبل السكري: الهيموغلوبين السكري A1C من 5.7% إلى 6.4% (متوسط سكر الدم خلال نحو 3 أشهر)؛ سكر الدم الصائم من 100 إلى 125 ملغ/دل؛ وأقل شيوعاً اختبار تحمل الغلوكوز الفموي من 140 إلى 199 ملغ/دل.\n\nوتشير NIDDK إلى أن فحص A1C قد يفوّت ما قبل السكري عند من لديهم حالات صحية معينة. ولا يشخّص ما قبل السكري إلا مختص صحي. ولا يحتوي هذا التطبيق على حاسبة فحوص."
+    }
   },
-  "body": {
-   "en": "NIDDK says people with insulin resistance and prediabetes usually have no symptoms, so testing is how you find out. It lists three tests and the prediabetes range: A1C 5.7% to 6.4% (average blood glucose over about 3 months); fasting plasma glucose 100 to 125 mg/dL; and, less often, an oral glucose tolerance test 140 to 199 mg/dL.\n\nNIDDK notes that in people with certain health conditions the A1C test may miss prediabetes. Only a health professional can diagnose prediabetes. This app has no test calculator.",
-   "ar": "تقول NIDDK إن من لديهم مقاومة الإنسولين وما قبل السكري لا تظهر عليهم أعراض عادة، لذا فالفحص هو الطريق لمعرفة ذلك. وتذكر ثلاثة فحوص ونطاق ما قبل السكري: الهيموغلوبين السكري A1C من 5.7% إلى 6.4% (متوسط سكر الدم خلال نحو 3 أشهر)؛ سكر الدم الصائم من 100 إلى 125 ملغ/دل؛ وأقل شيوعاً اختبار تحمل الغلوكوز الفموي من 140 إلى 199 ملغ/دل.\n\nوتشير NIDDK إلى أن فحص A1C قد يفوّت ما قبل السكري عند من لديهم حالات صحية معينة. ولا يشخّص ما قبل السكري إلا مختص صحي. ولا يحتوي هذا التطبيق على حاسبة فحوص."
-  }
- },
- {
-  "id": "lower",
-  "src": "NIDDK-V",
-  "title": {
-   "en": "Lowering your chance of type 2 diabetes",
-   "ar": "تقليل احتمال الإصابة بالسكري من النوع الثاني"
+  {
+    "id": "lower",
+    "src": "NIDDK-V",
+    "title": {
+      "en": "Lowering your chance of type 2 diabetes",
+      "ar": "تقليل احتمال الإصابة بالسكري من النوع الثاني"
+    },
+    "body": {
+      "en": "NIDDK, citing the Diabetes Prevention Program research, lists three changes: lose weight and keep it off (losing 5 to 7 percent of starting weight may prevent or delay diabetes; for 200 pounds that is about 10 to 14 pounds); move more (at least 30 minutes of activity 5 days a week, building up slowly if you have been inactive); and eat healthy foods most of the time (smaller portions, less fat, water instead of sweetened drinks).\n\nNIDDK says prediabetes is serious because it raises the chance of type 2 diabetes, and that about 1 in 3 Americans has prediabetes. It says your best chance is lifestyle changes that work for you long term.",
+      "ar": "تذكر NIDDK، استناداً إلى أبحاث برنامج الوقاية من السكري، ثلاثة تغييرات: فقدان الوزن والحفاظ عليه (فقدان 5 إلى 7 بالمئة من الوزن الأولي قد يمنع السكري أو يؤخره؛ ففي وزن 200 رطل يعني نحو 10 إلى 14 رطلاً)؛ وزيادة الحركة (30 دقيقة على الأقل من النشاط 5 أيام أسبوعياً مع التدرج إن كنتِ غير نشطة)؛ والأكل الصحي معظم الوقت (حصص أصغر ودهون أقل وماء بدل المشروبات المحلاة).\n\nوتقول NIDDK إن ما قبل السكري أمر جدي لأنه يرفع احتمال النوع الثاني، وإن نحو 1 من كل 3 أمريكيين لديه ما قبل السكري. وتقول إن أفضل فرصة هي تغييرات في نمط الحياة تناسبك على المدى الطويل."
+    }
   },
-  "body": {
-   "en": "NIDDK, citing the Diabetes Prevention Program research, lists three changes: lose weight and keep it off (losing 5 to 7 percent of starting weight may prevent or delay diabetes; for 200 pounds that is about 10 to 14 pounds); move more (at least 30 minutes of activity 5 days a week, building up slowly if you have been inactive); and eat healthy foods most of the time (smaller portions, less fat, water instead of sweetened drinks).\n\nNIDDK says prediabetes is serious because it raises the chance of type 2 diabetes, and that about 1 in 3 Americans has prediabetes. It says your best chance is lifestyle changes that work for you long term.",
-   "ar": "تذكر NIDDK، استناداً إلى أبحاث برنامج الوقاية من السكري، ثلاثة تغييرات: فقدان الوزن والحفاظ عليه (فقدان 5 إلى 7 بالمئة من الوزن الأولي قد يمنع السكري أو يؤخره؛ ففي وزن 200 رطل يعني نحو 10 إلى 14 رطلاً)؛ وزيادة الحركة (30 دقيقة على الأقل من النشاط 5 أيام أسبوعياً مع التدرج إن كنتِ غير نشطة)؛ والأكل الصحي معظم الوقت (حصص أصغر ودهون أقل وماء بدل المشروبات المحلاة).\n\nوتقول NIDDK إن ما قبل السكري أمر جدي لأنه يرفع احتمال النوع الثاني، وإن نحو 1 من كل 3 أمريكيين لديه ما قبل السكري. وتقول إن أفضل فرصة هي تغييرات في نمط الحياة تناسبك على المدى الطويل."
-  }
- },
- {
-  "id": "gdm",
-  "src": "NIDDK-V",
-  "title": {
-   "en": "If you had gestational diabetes",
-   "ar": "إن أصبتِ بسكري الحمل"
+  {
+    "id": "gdm",
+    "src": "NIDDK-V",
+    "title": {
+      "en": "If you had gestational diabetes",
+      "ar": "إن أصبتِ بسكري الحمل"
+    },
+    "body": {
+      "en": "NIDDK says gestational diabetes usually goes away after birth, but you still have a greater chance of type 2 diabetes within 5 to 10 years, and your child may also be at higher risk. Its steps: get tested for diabetes 6 to 12 weeks after the baby is born; if blood glucose is normal, get tested every 3 years; tell your child's doctor; and aim for a healthy weight and regular activity, ideally together with your child.\n\nThis page is general information and does not replace your doctor's follow-up plan.",
+      "ar": "تقول NIDDK إن سكري الحمل يزول عادة بعد الولادة، لكن احتمال إصابتك بالسكري من النوع الثاني خلال 5 إلى 10 سنوات يبقى أكبر، وقد يكون طفلك أيضاً أكثر عرضة. وخطواتها: إجراء فحص السكري بعد 6 إلى 12 أسبوعاً من الولادة؛ وإن كان سكر الدم طبيعياً فالفحص كل 3 سنوات؛ وإخبار طبيب طفلك؛ والسعي إلى وزن صحي ونشاط منتظم ويفضل مع طفلك.\n\nهذه الصفحة معلومات عامة ولا تغني عن خطة المتابعة التي يضعها طبيبك."
+    }
   },
-  "body": {
-   "en": "NIDDK says gestational diabetes usually goes away after birth, but you still have a greater chance of type 2 diabetes within 5 to 10 years, and your child may also be at higher risk. Its steps: get tested for diabetes 6 to 12 weeks after the baby is born; if blood glucose is normal, get tested every 3 years; tell your child's doctor; and aim for a healthy weight and regular activity, ideally together with your child.\n\nThis page is general information and does not replace your doctor's follow-up plan.",
-   "ar": "تقول NIDDK إن سكري الحمل يزول عادة بعد الولادة، لكن احتمال إصابتك بالسكري من النوع الثاني خلال 5 إلى 10 سنوات يبقى أكبر، وقد يكون طفلك أيضاً أكثر عرضة. وخطواتها: إجراء فحص السكري بعد 6 إلى 12 أسبوعاً من الولادة؛ وإن كان سكر الدم طبيعياً فالفحص كل 3 سنوات؛ وإخبار طبيب طفلك؛ والسعي إلى وزن صحي ونشاط منتظم ويفضل مع طفلك.\n\nهذه الصفحة معلومات عامة ولا تغني عن خطة المتابعة التي يضعها طبيبك."
-  }
- },
- {
-  "id": "dpp",
-  "src": "CDC-D",
-  "title": {
-   "en": "National Diabetes Prevention Program (US)",
-   "ar": "البرنامج الوطني للوقاية من السكري (أمريكا)"
+  {
+    "id": "dpp",
+    "src": "CDC-D",
+    "title": {
+      "en": "National Diabetes Prevention Program (US)",
+      "ar": "البرنامج الوطني للوقاية من السكري (أمريكا)"
+    },
+    "body": {
+      "en": "CDC describes the National DPP as a partnership of public and private organizations that makes it easier for people with prediabetes or at risk of type 2 diabetes to join an evidence-based lifestyle change program. NIDDK points readers to it to find a lifestyle change program near them.\n\nThis is a United States program. If you live elsewhere, ask your doctor or national health service about similar programs.",
+      "ar": "تصف CDC البرنامج الوطني للوقاية من السكري (National DPP) بأنه شراكة بين جهات عامة وخاصة تسهّل على من لديهم ما قبل السكري أو المعرضين للسكري من النوع الثاني الانضمام إلى برنامج تغيير نمط حياة قائم على الأدلة. وتوجّه NIDDK القراء إليه لإيجاد برنامج قريب منهم.\n\nهذا برنامج أمريكي. إن كنتِ تعيشين في مكان آخر فاسألي طبيبك أو خدمتك الصحية الوطنية عن برامج مماثلة."
+    }
   },
-  "body": {
-   "en": "CDC describes the National DPP as a partnership of public and private organizations that makes it easier for people with prediabetes or at risk of type 2 diabetes to join an evidence-based lifestyle change program. NIDDK points readers to it to find a lifestyle change program near them.\n\nThis is a United States program. If you live elsewhere, ask your doctor or national health service about similar programs.",
-   "ar": "تصف CDC البرنامج الوطني للوقاية من السكري (National DPP) بأنه شراكة بين جهات عامة وخاصة تسهّل على من لديهم ما قبل السكري أو المعرضين للسكري من النوع الثاني الانضمام إلى برنامج تغيير نمط حياة قائم على الأدلة. وتوجّه NIDDK القراء إليه لإيجاد برنامج قريب منهم.\n\nهذا برنامج أمريكي. إن كنتِ تعيشين في مكان آخر فاسألي طبيبك أو خدمتك الصحية الوطنية عن برامج مماثلة."
-  }
- },
- {
-  "id": "app",
-  "src": "APP",
-  "title": {
-   "en": "How the plans work",
-   "ar": "كيف تعمل الخطط"
+  {
+    "id": "app",
+    "src": "APP",
+    "title": {
+      "en": "How the plans work",
+      "ar": "كيف تعمل الخطط"
+    },
+    "body": {
+      "en": "Each day in the 28-day plan has breakfast, lunch and dinner built on the plate method: nonstarchy vegetables for half, a carb food for a quarter and a protein food for a quarter. Every carb food in the plans has a glycemic index of 55 or less in the table. The app does not count calories, carbs or portions in grams, and it does not say how much of each food to eat. Your doctor or a dietitian can set carb targets and a meal plan for you.",
+      "ar": "كل يوم في خطة الـ 28 يوماً يضم فطوراً وغداءً وعشاءً مبنية على طريقة الطبق: خضار غير نشوية للنصف، وطعام كربوهيدراتي للربع، وطعام بروتيني للربع. كل طعام كربوهيدراتي في الخطط مؤشره الجلايسيمي 55 أو أقل في الجدول. لا يحسب التطبيق السعرات أو الكربوهيدرات أو الحصص بالغرام، ولا يحدد كمية كل طعام. يستطيع طبيبك أو أخصائي التغذية تحديد أهداف الكربوهيدرات وخطة وجبات لك."
+    }
   },
-  "body": {
-   "en": "Each day in the 14-day plan has breakfast, lunch and dinner built on the plate method: nonstarchy vegetables for half, a carb food for a quarter and a protein food for a quarter. Every carb food in the plans has a glycemic index of 55 or less in the table. The app does not count calories, carbs or portions in grams, and it does not say how much of each food to eat. Your doctor or a dietitian can set carb targets and a meal plan for you.",
-   "ar": "كل يوم في خطة الـ 14 يوماً يضم فطوراً وغداءً وعشاءً مبنية على طريقة الطبق: خضار غير نشوية للنصف، وطعام كربوهيدراتي للربع، وطعام بروتيني للربع. كل طعام كربوهيدراتي في الخطط مؤشره الجلايسيمي 55 أو أقل في الجدول. لا يحسب التطبيق السعرات أو الكربوهيدرات أو الحصص بالغرام، ولا يحدد كمية كل طعام. يستطيع طبيبك أو أخصائي التغذية تحديد أهداف الكربوهيدرات وخطة وجبات لك."
+  {
+    "id": "eating_out",
+    "src": "APP",
+    "title": {
+      "en": "Eating out with prediabetes",
+      "ar": "الأكل خارجاً مع ما قبل السكري"
+    },
+    "body": {
+      "en": "The CDC diabetes prevention program works with modest weight loss (5-7%) and regular activity, and restaurant meals can still fit:\n• Use the plate method away from home: half the plate non-starchy vegetables (salad, grilled veg), a quarter protein, a quarter carbs, preferably whole grain.\n• Skip sugary drinks: a large regular soda or sweetened iced tea can carry 50 g of sugar or more. Water, sparkling water or unsweetened tea instead.\n• Ask for sauces and dressings on the side; many are sweetened.\n• Choose grilled, baked or steamed over fried; swap fries for a salad or extra vegetables.\n• Portions are large: split a main, order a starter as a main, or box half before eating.\n• Pizza and burgers: thin crust, extra vegetable toppings, and a side salad keep the plate balanced.",
+      "ar": "يعمل برنامج CDC للوقاية من السكري مع فقدان وزن معتدل (5-7%) ونشاط منتظم، ووجبات المطاعم ما زالت ممكنة:\n• استخدم طريقة الطبق خارجاً: نصف الطبق خضاراً غير نشوية، وربعاً بروتيناً، وربعاً كربوهيدرات ويفضل كاملة الحبوب.\n• تجنب المشروبات المحلاة: قد تحمل صودا كبيرة 50 غراماً من السكر أو أكثر. الماء أو الشاي غير المحلى بدلاً منها.\n• اطلب الصلصات والتتبيلات جانباً؛ كثير منها محلّى.\n• اختر المشوي أو المخبوز أو المطهو بالبخار بدل المقلي؛ واستبدل البطاطس المقلية بسلطة أو خضار إضافية.\n• الحصص كبيرة: شارك الطبق أو اطلب مقبلاً كطبق رئيسي أو احتفظ بنصفه.\n• البيتزا والبرغر: عجينة رقيقة وإضافات خضار وسلطة جانبية تحافظ على توازن الطبق."
+    }
+  },
+  {
+    "id": "labels",
+    "src": "APP",
+    "title": {
+      "en": "Reading labels for prediabetes",
+      "ar": "قراءة الملصقات مع ما قبل السكري"
+    },
+    "body": {
+      "en": "Label skills make the plate method easier:\n• Total carbohydrate is the number that moves blood sugar most; fiber and protein slow the rise. Compare products per serving, and check the serving size first.\n• Added Sugars line: 5% DV or less per serving is low, 20% or more is high. The CDC program centers on cutting sugary drinks and sweets.\n• Ingredient list: sugar aliases include fructose, glucose, dextrose, corn syrup, high-fructose corn syrup, honey, agave, molasses and fruit juice concentrate. One of the first three ingredients means a sugar-heavy food.\n• Whole grain claims: look for a whole grain as the first ingredient; “multigrain” and “wheat” alone do not mean whole grain.\n• “No added sugar” can still mean high natural sugars (juices, dried fruit); portion matters.",
+      "ar": "مهارات قراءة الملصق تسهّل طريقة الطبق:\n• الكربوهيدرات الكلية هي الرقم الأكثر تأثيراً في سكر الدم؛ والألياف والبروتين يبطئان الارتفاع. قارن المنتجات لكل حصة، وانتبه لحجم الحصة أولاً.\n• سطر السكريات المضافة: 5% أو أقل منخفض، و20% أو أكثر مرتفع. برنامج CDC يركز على خفض المشروبات والحلويات المحلاة.\n• قائمة المكونات: أسماء السكر تشمل الفركتوز والجلوكوز وشراب الذرة والعسل والدبس ومركز عصير الفاكهة. وجود أحدها ضمن المكونات الثلاثة الأولى يعني طعاماً غنياً بالسكر.\n• ادعاءات الحبوب الكاملة: ابحث عن حبوب كاملة كأول مكون؛ «متعدد الحبوب» و«قمح» وحدهما لا يعنيان كاملاً.\n• «بدون سكر مضاف» قد يعني سكريات طبيعية عالية (عصائر، فواكه مجففة)؛ والحصة مهمة."
+    }
   }
- }
 ]

@@ -64,7 +64,7 @@ void main() {
   });
 
   test('guide cites official sources', () {
-    expect(guide.length, 11);
+    expect(guide.length, 13);
     for (final s in guide) {
       expect(s.src, isNotEmpty);
       expect(s.titles.keys, containsAll(['en', 'ar']));
