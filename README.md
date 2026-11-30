@@ -1,6 +1,6 @@
 # Prediabetes Diet Plate Plan
 
-Flutter app (English and Arabic): plate method builder, 14-day meal plans with shopping lists, glycemic index table, weight and activity log.
+Flutter app (English and Arabic): plate method builder, 28-day meal plans with shopping lists, glycemic index table, weight and activity log.
 
 **Status: leaner-than-ideal v1.2 (guide thickened from 6 to 11 sections, same foods and plans). Nothing published.**
 
