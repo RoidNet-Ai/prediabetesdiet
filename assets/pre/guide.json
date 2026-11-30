@@ -1,0 +1,74 @@
+[
+ {
+  "id": "what",
+  "src": "CDC-P",
+  "title": {
+   "en": "What prediabetes is",
+   "ar": "ما هو ما قبل السكري"
+  },
+  "body": {
+   "en": "With prediabetes, blood sugar levels are higher than normal but not high enough for a type 2 diabetes diagnosis. You can have it for years without clear symptoms, so it often goes unnoticed until problems such as type 2 diabetes appear. A simple blood sugar test shows whether you have it: ask your doctor if you should be tested.",
+   "ar": "في مرحلة ما قبل السكري يكون سكر الدم أعلى من الطبيعي لكنه ليس مرتفعاً بما يكفي لتشخيص السكري من النوع 2. قد تعيش معه سنوات دون أعراض واضحة، فيمر غالباً دون ملاحظة حتى تظهر مشكلات مثل السكري من النوع 2. يكشف اختبار بسيط لسكر الدم وجوده: اسأل طبيبك هل يجب أن تُفحص."
+  }
+ },
+ {
+  "id": "plate",
+  "src": "NIDDK-H",
+  "title": {
+   "en": "The plate method",
+   "ar": "طريقة الطبق"
+  },
+  "body": {
+   "en": "The plate method helps you control portions without counting or measuring. Use a 9-inch plate. Fill half with nonstarchy vegetables such as leafy greens, peppers, carrots or green beans. Fill one quarter with carb foods that are high in fiber, such as brown rice, whole grains, beans or fruit. Fill one quarter with protein foods such as lean meat, fish, dairy, tofu or other soy products. Add water or another zero-calorie drink. If you are not taking insulin, you may not need to count carbs when you use the plate method.",
+   "ar": "تساعدك طريقة الطبق على ضبط الحصص دون عدّ أو قياس. استخدم طبقاً قطره 9 بوصات. املأ نصفه بخضار غير نشوية مثل الورقيات والفلفل والجزر والفاصوليا الخضراء. املأ ربعه بأطعمة كربوهيدرات غنية بالألياف مثل الأرز البني والحبوب الكاملة والبقوليات والفاكهة. املأ ربعه بأطعمة بروتينية مثل اللحم قليل الدهن والسمك والألبان والتوفو ومنتجات الصويا. أضف الماء أو مشروباً خالياً من السعرات. إذا كنت لا تستخدم الإنسولين فقد لا تحتاج إلى عدّ الكربوهيدرات مع طريقة الطبق."
+  }
+ },
+ {
+  "id": "carbs",
+  "src": "CDC-M",
+  "title": {
+   "en": "Which foods count as carbs",
+   "ar": "ما الأطعمة التي تُعد كربوهيدرات"
+  },
+  "body": {
+   "en": "Carbohydrates raise blood sugar. How fast they do depends on the food and on what you eat it with; for example, fruit juice raises blood sugar faster than a whole piece of fruit. Foods higher in carbs include grains, starchy vegetables such as potatoes and peas, rice, pasta, beans, fruit and yogurt. A cup of milk also counts as a carb food. Eating about the same amount of carbs at each meal can help. A meal plan with fewer added sugars and refined grains, such as white bread, rice and pasta, is part of the advice.",
+   "ar": "ترفع الكربوهيدرات سكر الدم، وتختلف سرعة ذلك حسب الطعام وما تأكله معه؛ فمثلاً يرفع عصير الفاكهة سكر الدم أسرع من حبة الفاكهة كاملة. من الأطعمة الأعلى كربوهيدرات: الحبوب والخضار النشوية كالبطاطس والبازلاء والأرز والمعكرونة والبقوليات والفاكهة والزبادي. كوب الحليب يُعد أيضاً طعاماً كربوهيدراتياً. قد يفيد تناول كمية متقاربة من الكربوهيدرات في كل وجبة. ومن النصائح خطة وجبات بسكريات مضافة أقل وحبوب مكررة أقل مثل الخبز الأبيض والأرز والمعكرونة."
+  }
+ },
+ {
+  "id": "move",
+  "src": "CDC-P",
+  "title": {
+   "en": "Weight and activity",
+   "ar": "الوزن والنشاط"
+  },
+  "body": {
+   "en": "CDC says two changes can help lower the risk of type 2 diabetes with prediabetes: losing a small amount of weight if you have overweight, and regular physical activity. A small amount of weight loss means around 5% to 7% of your body weight, about 10 to 14 pounds for a 200-pound person. Regular activity means at least 150 minutes a week of brisk walking or a similar activity, for example 30 minutes a day, 5 days a week. CDC adds that its National Diabetes Prevention Program can lower the risk of type 2 diabetes by 58% (71% if you are over 60). The Log tab tracks both numbers.",
+   "ar": "تقول CDC إن تغييرين قد يساعدان في خفض خطر السكري من النوع 2 مع ما قبل السكري: خسارة قدر صغير من الوزن عند زيادة الوزن، والنشاط البدني المنتظم. القدر الصغير يعني نحو 5% إلى 7% من وزن الجسم، أي نحو 10 إلى 14 رطلاً لمن يزن 200 رطل. والنشاط المنتظم يعني 150 دقيقة أسبوعياً على الأقل من المشي السريع أو نشاط مماثل، مثلاً 30 دقيقة يومياً 5 أيام. وتضيف CDC أن برنامجها الوطني للوقاية من السكري يمكن أن يخفض الخطر بنسبة 58% (71% فوق سن 60). يتابع تبويب السجل الرقمين."
+  }
+ },
+ {
+  "id": "gi",
+  "src": "GI",
+  "title": {
+   "en": "Glycemic index",
+   "ar": "المؤشر الجلايسيمي"
+  },
+  "body": {
+   "en": "The glycemic index (GI) ranks foods by how slowly or quickly they raise blood glucose, with glucose = 100. Low GI is 55 or less, high GI is 70 or more, and 56 to 69 is in between. Glycemic load (GL) also takes the serving size into account. Harvard Health advises choosing low-GI foods instead of high-GI ones and going easy on those in between. GI values vary with how a food is grown, cooked and eaten, so the table is a guide, not a promise. The table in this app is a list of 80 foods from Harvard Health, which draws on the international GI tables.",
+   "ar": "يرتّب المؤشر الجلايسيمي (GI) الأطعمة حسب بطء أو سرعة رفعها لسكر الدم، والجلوكوز = 100. المنخفض 55 أو أقل، والمرتفع 70 أو أكثر، وما بين 56 و69 متوسط. أما الحمل الجلايسيمي (GL) فيأخذ حجم الحصة في الحسبان. تنصح Harvard Health باختيار الأطعمة منخفضة المؤشر بدل مرتفعته والتخفيف من المتوسطة. تختلف القيم حسب زراعة الطعام وطهيه وطريقة تناوله، فالجدول دليل وليس وعداً. جدول التطبيق قائمة من 80 طعاماً من Harvard Health المستندة إلى الجداول الدولية للمؤشر."
+  }
+ },
+ {
+  "id": "app",
+  "src": "APP",
+  "title": {
+   "en": "How the plans work",
+   "ar": "كيف تعمل الخطط"
+  },
+  "body": {
+   "en": "Each day in the 14-day plan has breakfast, lunch and dinner built on the plate method: nonstarchy vegetables for half, a carb food for a quarter and a protein food for a quarter. Every carb food in the plans has a glycemic index of 55 or less in the table. The app does not count calories, carbs or portions in grams, and it does not say how much of each food to eat. Your doctor or a dietitian can set carb targets and a meal plan for you.",
+   "ar": "كل يوم في خطة الـ 14 يوماً يضم فطوراً وغداءً وعشاءً مبنية على طريقة الطبق: خضار غير نشوية للنصف، وطعام كربوهيدراتي للربع، وطعام بروتيني للربع. كل طعام كربوهيدراتي في الخطط مؤشره الجلايسيمي 55 أو أقل في الجدول. لا يحسب التطبيق السعرات أو الكربوهيدرات أو الحصص بالغرام، ولا يحدد كمية كل طعام. يستطيع طبيبك أو أخصائي التغذية تحديد أهداف الكربوهيدرات وخطة وجبات لك."
+  }
+ }
+]

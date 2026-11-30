@@ -1,0 +1,722 @@
+[
+{
+"id": "sponge",
+"en": "Sponge cake, plain",
+"ar": "كعكة إسفنجية سادة",
+"gi": 46,
+"srv": 63,
+"u": "g",
+"gl": 17
+},
+{
+"id": "waffle",
+"en": "Waffles",
+"ar": "وافل",
+"gi": 76,
+"srv": 35,
+"u": "g",
+"gl": 10
+},
+{
+"id": "bagel",
+"en": "Bagel, white",
+"ar": "بيغل أبيض",
+"gi": 72,
+"srv": 70,
+"u": "g",
+"gl": 25
+},
+{
+"id": "baguette",
+"en": "Baguette, white",
+"ar": "باغيت أبيض",
+"gi": 95,
+"srv": 30,
+"u": "g",
+"gl": 14
+},
+{
+"id": "barley_bread",
+"en": "Coarse barley bread",
+"ar": "خبز الشعير الخشن",
+"gi": 34,
+"srv": 30,
+"u": "g",
+"gl": 7
+},
+{
+"id": "bun",
+"en": "Hamburger bun",
+"ar": "خبز البرغر",
+"gi": 61,
+"srv": 30,
+"u": "g",
+"gl": 9
+},
+{
+"id": "pumpernickel",
+"en": "Pumpernickel bread",
+"ar": "خبز البمبرنكل",
+"gi": 56,
+"srv": 30,
+"u": "g",
+"gl": 7
+},
+{
+"id": "white_bread",
+"en": "White wheat bread",
+"ar": "خبز القمح الأبيض",
+"gi": 75,
+"srv": 30,
+"u": "g",
+"gl": 11
+},
+{
+"id": "ww_bread",
+"en": "Whole wheat bread",
+"ar": "خبز القمح الكامل",
+"gi": 69,
+"srv": 30,
+"u": "g",
+"gl": 9
+},
+{
+"id": "wg_bread",
+"en": "100% whole grain bread",
+"ar": "خبز الحبوب الكاملة 100%",
+"gi": 51,
+"srv": 30,
+"u": "g",
+"gl": 7
+},
+{
+"id": "pita",
+"en": "Pita bread, white",
+"ar": "خبز pita أبيض",
+"gi": 68,
+"srv": 30,
+"u": "g",
+"gl": 10
+},
+{
+"id": "corn_tortilla",
+"en": "Corn tortilla",
+"ar": "تورتيلا الذرة",
+"gi": 52,
+"srv": 50,
+"u": "g",
+"gl": 12
+},
+{
+"id": "wheat_tortilla",
+"en": "Wheat tortilla",
+"ar": "تورتيلا القمح",
+"gi": 30,
+"srv": 50,
+"u": "g",
+"gl": 8
+},
+{
+"id": "apple_juice",
+"en": "Apple juice, unsweetened",
+"ar": "عصير تفاح بدون سكر",
+"gi": 41,
+"srv": 250,
+"u": "mL",
+"gl": 12
+},
+{
+"id": "orange_juice",
+"en": "Orange juice, unsweetened",
+"ar": "عصير برتقال بدون سكر",
+"gi": 50,
+"srv": 250,
+"u": "mL",
+"gl": 12
+},
+{
+"id": "tomato_juice",
+"en": "Tomato juice, no sugar added",
+"ar": "عصير طماطم بدون سكر مضاف",
+"gi": 38,
+"srv": 250,
+"u": "mL",
+"gl": 4
+},
+{
+"id": "cola",
+"en": "Cola soft drink",
+"ar": "مشروب غازي بالكولا",
+"gi": 63,
+"srv": 250,
+"u": "mL",
+"gl": 16
+},
+{
+"id": "bran_cereal",
+"en": "Bran cereal",
+"ar": "حبوب النخالة",
+"gi": 44,
+"srv": 30,
+"u": "g",
+"gl": 9
+},
+{
+"id": "cornflakes",
+"en": "Cornflakes",
+"ar": "رقائق الذرة",
+"gi": 81,
+"srv": 30,
+"u": "g",
+"gl": 20
+},
+{
+"id": "muesli",
+"en": "Muesli",
+"ar": "موسلي",
+"gi": 56,
+"srv": 30,
+"u": "g",
+"gl": 10
+},
+{
+"id": "oatmeal",
+"en": "Oatmeal",
+"ar": "شوفان",
+"gi": 55,
+"srv": 250,
+"u": "g",
+"gl": 13
+},
+{
+"id": "instant_oats",
+"en": "Instant oatmeal",
+"ar": "شوفان فوري",
+"gi": 79,
+"srv": 250,
+"u": "g",
+"gl": 21
+},
+{
+"id": "puffed_wheat",
+"en": "Puffed wheat cereal",
+"ar": "رقائق القمح المنفوخ",
+"gi": 80,
+"srv": 30,
+"u": "g",
+"gl": 17
+},
+{
+"id": "barley",
+"en": "Pearled barley",
+"ar": "شعير مقشر",
+"gi": 25,
+"srv": 150,
+"u": "g",
+"gl": 11
+},
+{
+"id": "corn_cob",
+"en": "Sweet corn on the cob",
+"ar": "ذرة حلوة",
+"gi": 48,
+"srv": 60,
+"u": "g",
+"gl": 14
+},
+{
+"id": "couscous",
+"en": "Couscous",
+"ar": "كسكس",
+"gi": 65,
+"srv": 150,
+"u": "g",
+"gl": 9
+},
+{
+"id": "quinoa",
+"en": "Quinoa",
+"ar": "كينوا",
+"gi": 53,
+"srv": 150,
+"u": "g",
+"gl": 13
+},
+{
+"id": "white_rice",
+"en": "White rice, boiled",
+"ar": "أرز أبيض مسلوق",
+"gi": 72,
+"srv": 150,
+"u": "g",
+"gl": 29
+},
+{
+"id": "brown_rice",
+"en": "Brown rice, steamed",
+"ar": "أرز بني مطبوخ بالبخار",
+"gi": 50,
+"srv": 150,
+"u": "g",
+"gl": 16
+},
+{
+"id": "parboiled_rice",
+"en": "Parboiled white rice",
+"ar": "أرز أبيض مجروش جزئياً",
+"gi": 38,
+"srv": 150,
+"u": "g",
+"gl": 14
+},
+{
+"id": "wheat_kernels",
+"en": "Whole wheat kernels",
+"ar": "حبوب القمح الكاملة",
+"gi": 45,
+"srv": 50,
+"u": "g",
+"gl": 15
+},
+{
+"id": "bulgur",
+"en": "Bulgur",
+"ar": "برغل",
+"gi": 47,
+"srv": 150,
+"u": "g",
+"gl": 12
+},
+{
+"id": "graham",
+"en": "Graham crackers",
+"ar": "بسكويت غراهام",
+"gi": 74,
+"srv": 25,
+"u": "g",
+"gl": 13
+},
+{
+"id": "rice_cakes",
+"en": "Rice cakes",
+"ar": "كعك الأرز",
+"gi": 82,
+"srv": 25,
+"u": "g",
+"gl": 17
+},
+{
+"id": "rye_crisps",
+"en": "Rye crisps",
+"ar": "مقرمشات الجاودار",
+"gi": 64,
+"srv": 25,
+"u": "g",
+"gl": 11
+},
+{
+"id": "soda_crackers",
+"en": "Soda crackers",
+"ar": "بسكويت مملح",
+"gi": 74,
+"srv": 25,
+"u": "g",
+"gl": 12
+},
+{
+"id": "shortbread",
+"en": "Shortbread cookies",
+"ar": "بسكويت الزبدة",
+"gi": 64,
+"srv": 25,
+"u": "g",
+"gl": 10
+},
+{
+"id": "ice_cream",
+"en": "Ice cream, regular",
+"ar": "آيس كريم عادي",
+"gi": 62,
+"srv": 50,
+"u": "g",
+"gl": 8
+},
+{
+"id": "milk_full",
+"en": "Milk, full-fat",
+"ar": "حليب كامل الدسم",
+"gi": 31,
+"srv": 250,
+"u": "mL",
+"gl": 4
+},
+{
+"id": "milk_skim",
+"en": "Milk, skim",
+"ar": "حليب خالي الدسم",
+"gi": 31,
+"srv": 250,
+"u": "mL",
+"gl": 4
+},
+{
+"id": "yogurt_fruit",
+"en": "Reduced-fat yogurt with fruit",
+"ar": "زبادي قليل الدسم بالفاكهة",
+"gi": 33,
+"srv": 200,
+"u": "g",
+"gl": 11
+},
+{
+"id": "apple",
+"en": "Apple",
+"ar": "تفاح",
+"gi": 36,
+"srv": 120,
+"u": "g",
+"gl": 5
+},
+{
+"id": "banana",
+"en": "Banana",
+"ar": "موز",
+"gi": 48,
+"srv": 120,
+"u": "g",
+"gl": 11
+},
+{
+"id": "dates",
+"en": "Dates, dried",
+"ar": "تمر مجفف",
+"gi": 42,
+"srv": 60,
+"u": "g",
+"gl": 18
+},
+{
+"id": "grapefruit",
+"en": "Grapefruit",
+"ar": "جريب فروت",
+"gi": 25,
+"srv": 120,
+"u": "g",
+"gl": 3
+},
+{
+"id": "grapes",
+"en": "Grapes, black",
+"ar": "عنب أسود",
+"gi": 59,
+"srv": 120,
+"u": "g",
+"gl": 11
+},
+{
+"id": "orange",
+"en": "Orange",
+"ar": "برتقال",
+"gi": 45,
+"srv": 120,
+"u": "g",
+"gl": 5
+},
+{
+"id": "peach",
+"en": "Peach",
+"ar": "خوخ",
+"gi": 42,
+"srv": 120,
+"u": "g",
+"gl": 5
+},
+{
+"id": "peach_canned",
+"en": "Peach, canned in light syrup",
+"ar": "خوخ معلب بشراب خفيف",
+"gi": 52,
+"srv": 120,
+"u": "g",
+"gl": 9
+},
+{
+"id": "pear",
+"en": "Pear",
+"ar": "كمثرى",
+"gi": 38,
+"srv": 120,
+"u": "g",
+"gl": 4
+},
+{
+"id": "prunes",
+"en": "Prunes, pitted",
+"ar": "برقوق مجفف منزوع النوى",
+"gi": 29,
+"srv": 60,
+"u": "g",
+"gl": 10
+},
+{
+"id": "raisins",
+"en": "Raisins",
+"ar": "زبيب",
+"gi": 64,
+"srv": 60,
+"u": "g",
+"gl": 28
+},
+{
+"id": "watermelon",
+"en": "Watermelon",
+"ar": "بطيخ",
+"gi": 72,
+"srv": 120,
+"u": "g",
+"gl": 4
+},
+{
+"id": "baked_beans",
+"en": "Baked beans",
+"ar": "فاصوليا مطبوخة بالصلصة",
+"gi": 40,
+"srv": 150,
+"u": "g",
+"gl": 6
+},
+{
+"id": "blackeyed",
+"en": "Black-eyed peas",
+"ar": "لوبيا",
+"gi": 50,
+"srv": 150,
+"u": "g",
+"gl": 15
+},
+{
+"id": "black_beans",
+"en": "Black beans",
+"ar": "فاصوليا سوداء",
+"gi": 30,
+"srv": 150,
+"u": "g",
+"gl": 7
+},
+{
+"id": "chickpeas_canned",
+"en": "Chickpeas, canned",
+"ar": "حمص معلب",
+"gi": 42,
+"srv": 150,
+"u": "g",
+"gl": 9
+},
+{
+"id": "navy_beans",
+"en": "Navy beans",
+"ar": "فاصوليا بيضاء صغيرة",
+"gi": 39,
+"srv": 150,
+"u": "g",
+"gl": 12
+},
+{
+"id": "kidney_beans",
+"en": "Kidney beans",
+"ar": "فاصوليا حمراء",
+"gi": 34,
+"srv": 150,
+"u": "g",
+"gl": 9
+},
+{
+"id": "lentils",
+"en": "Lentils",
+"ar": "عدس",
+"gi": 28,
+"srv": 150,
+"u": "g",
+"gl": 5
+},
+{
+"id": "soy_beans",
+"en": "Soy beans",
+"ar": "فول الصويا",
+"gi": 15,
+"srv": 150,
+"u": "g",
+"gl": 1
+},
+{
+"id": "cashews",
+"en": "Cashews, salted",
+"ar": "كاجو مملح",
+"gi": 22,
+"srv": 50,
+"u": "g",
+"gl": 3
+},
+{
+"id": "peanuts",
+"en": "Peanuts",
+"ar": "فول سوداني",
+"gi": 13,
+"srv": 50,
+"u": "g",
+"gl": 1
+},
+{
+"id": "fettuccine",
+"en": "Fettuccine",
+"ar": "فيتوتشيني",
+"gi": 32,
+"srv": 180,
+"u": "g",
+"gl": 15
+},
+{
+"id": "macaroni",
+"en": "Macaroni",
+"ar": "معكرونة مكرونة",
+"gi": 50,
+"srv": 180,
+"u": "g",
+"gl": 24
+},
+{
+"id": "spaghetti",
+"en": "Spaghetti, white, boiled",
+"ar": "سباغيتي بيضاء مسلوقة",
+"gi": 46,
+"srv": 180,
+"u": "g",
+"gl": 22
+},
+{
+"id": "spaghetti_wg",
+"en": "Spaghetti, whole-grain, boiled",
+"ar": "سباغيتي كاملة الحبوب مسلوقة",
+"gi": 42,
+"srv": 180,
+"u": "g",
+"gl": 17
+},
+{
+"id": "corn_chips",
+"en": "Corn chips, plain, salted",
+"ar": "رقائق الذرة المملحة",
+"gi": 42,
+"srv": 50,
+"u": "g",
+"gl": 11
+},
+{
+"id": "popcorn",
+"en": "Microwave popcorn, plain",
+"ar": "فشار ميكروويف سادة",
+"gi": 65,
+"srv": 20,
+"u": "g",
+"gl": 7
+},
+{
+"id": "potato_chips",
+"en": "Potato chips",
+"ar": "رقائق البطاطس",
+"gi": 56,
+"srv": 50,
+"u": "g",
+"gl": 12
+},
+{
+"id": "pretzels",
+"en": "Pretzels, oven-baked",
+"ar": "بريتزل مخبوز",
+"gi": 83,
+"srv": 30,
+"u": "g",
+"gl": 16
+},
+{
+"id": "peas",
+"en": "Green peas",
+"ar": "بازلاء خضراء",
+"gi": 54,
+"srv": 80,
+"u": "g",
+"gl": 4
+},
+{
+"id": "carrots",
+"en": "Carrots",
+"ar": "جزر",
+"gi": 39,
+"srv": 80,
+"u": "g",
+"gl": 2
+},
+{
+"id": "parsnips",
+"en": "Parsnips",
+"ar": "جزر أبيض (بقدونس جذري)",
+"gi": 52,
+"srv": 80,
+"u": "g",
+"gl": 4
+},
+{
+"id": "potato_boiled",
+"en": "Boiled white potato",
+"ar": "بطاطس بيضاء مسلوقة",
+"gi": 82,
+"srv": 150,
+"u": "g",
+"gl": 21
+},
+{
+"id": "potato_instant",
+"en": "Instant mashed potato",
+"ar": "بطاطس مهروسة فورية",
+"gi": 87,
+"srv": 150,
+"u": "g",
+"gl": 17
+},
+{
+"id": "sweet_potato",
+"en": "Sweet potato",
+"ar": "بطاطا حلوة",
+"gi": 70,
+"srv": 150,
+"u": "g",
+"gl": 22
+},
+{
+"id": "yam",
+"en": "Yam",
+"ar": "يام",
+"gi": 54,
+"srv": 150,
+"u": "g",
+"gl": 20
+},
+{
+"id": "hummus",
+"en": "Hummus",
+"ar": "حمص بالطحينة",
+"gi": 6,
+"srv": 30,
+"u": "g",
+"gl": 0
+},
+{
+"id": "honey",
+"en": "Honey",
+"ar": "عسل",
+"gi": 61,
+"srv": 25,
+"u": "g",
+"gl": 12
+}
+]
