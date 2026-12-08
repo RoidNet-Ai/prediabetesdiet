@@ -4,6 +4,7 @@ import '../../l10n/strings.dart';
 import '../guide/guide_page.dart';
 import '../paywall/paywall_page.dart';
 
+import '../../core/widgets/roidnet_settings_section.dart';
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key, required this.onToggleLanguage});
 
@@ -55,6 +56,8 @@ class SettingsPage extends StatelessWidget {
             child: Text(S.t('privacy'),
                 style: Theme.of(context).textTheme.bodySmall),
           ),
+          const SizedBox(height: 12),
+          RoidnetSettingsSection(skip: {}),
         ],
       ),
     );
