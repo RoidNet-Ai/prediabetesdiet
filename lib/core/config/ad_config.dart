@@ -15,9 +15,7 @@ class AdConfig {
 
   static bool get _isIos => defaultTargetPlatform == TargetPlatform.iOS;
 
-  static String get bannerAdUnitId => kReleaseMode
-      ? (_isIos ? _bannerIosRelease : _bannerAndroidRelease)
-      : (_bannerIosTest);
+  static String get bannerAdUnitId => _isIos ? _bannerIosRelease : _bannerAndroidRelease;
 
   static bool get hasBanner => bannerAdUnitId.isNotEmpty;
 
