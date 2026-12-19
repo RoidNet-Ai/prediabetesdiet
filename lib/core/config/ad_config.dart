@@ -13,18 +13,19 @@ class AdConfig {
   static const String _bannerIosRelease =
       String.fromEnvironment('ADMOB_BANNER_IOS', defaultValue: '');
 
-  static const String _bannerAndroidTest =
-      'ca-app-pub-3940256099942544/6300978111';
-  static const String _bannerIosTest = 'ca-app-pub-3940256099942544/2934735716';
-
   static bool get _isIos => defaultTargetPlatform == TargetPlatform.iOS;
 
   static String get bannerAdUnitId => kReleaseMode
       ? (_isIos ? _bannerIosRelease : _bannerAndroidRelease)
-      : (_isIos ? _bannerIosTest : _bannerAndroidTest);
+      : (_bannerIosTest);
 
   static bool get hasBanner => bannerAdUnitId.isNotEmpty;
 
   static const bool tagForChildDirectedTreatment = false;
   static const String maxAdContentRating = 'PG';
+
+  /// True only when a real unit id is configured for this build.
+  /// No test id is ever used as a fallback: without a real unit the app
+  /// shows no ads at all.
+  static bool get isConfigured => bannerUnitId.isNotEmpty;
 }

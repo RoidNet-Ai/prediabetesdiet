@@ -32,11 +32,11 @@ android {
     buildTypes {
         debug {
             // Google official AdMob test app ID - never real impressions in dev.
-            manifestPlaceholders["admobApplicationId"] = "ca-app-pub-3940256099942544~3347511713"
+            manifestPlaceholders["admobApplicationId"] = ""
         }
         release {
             // Placeholder test app ID until the real AdMob app id is added.
-            manifestPlaceholders["admobApplicationId"] = "ca-app-pub-3940256099942544~3347511713"
+            manifestPlaceholders["admobApplicationId"] = ""
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.getByName("debug")
