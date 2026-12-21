@@ -92,7 +92,7 @@
 {
 "id": "pita",
 "en": "Pita bread, white",
-"ar": "خبز pita أبيض",
+"ar": "خبز بيتا أبيض",
 "gi": 68,
 "srv": 30,
 "u": "g",
@@ -263,7 +263,7 @@
 {
 "id": "parboiled_rice",
 "en": "Parboiled white rice",
-"ar": "أرز أبيض مجروش جزئياً",
+"ar": "أرز أبيض مسلوق جزئياً",
 "gi": 38,
 "srv": 150,
 "u": "g",
@@ -578,7 +578,7 @@
 {
 "id": "macaroni",
 "en": "Macaroni",
-"ar": "معكرونة مكرونة",
+"ar": "معكرونة",
 "gi": 50,
 "srv": 180,
 "u": "g",
