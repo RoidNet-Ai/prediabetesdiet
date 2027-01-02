@@ -1,3 +1,6 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:flutter_test/flutter_test.dart';
 // Label-doubling guard — copy to test/label_doubling_test.dart in every
 // RoidNet app and keep green in CI. Do not weaken it to pass; fix the app.
 //
@@ -27,10 +30,7 @@
 // Proof it works, from the first install: on rentledger's parent commit it
 // failed with SETTINGS-over-Settings, CALCULATORS-over-Calculators, "6 records"
 // twice and the Arabic equivalents; on the fix it passed. A check added green
-// has not been shown to catch anything.
-import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+// has not been shown to catch anything.import 'package:shared_preferences/shared_preferences.dart';
 
 // APP WIRING (shape B: a tabbed shell whose pages can also be pumped alone).
 // Every screen the app can open, in both languages, with the app's own scope
@@ -225,55 +225,62 @@ Widget _host(Widget page, String lang, AppController controller) {
         textDirection: lang == 'ar' ? TextDirection.rtl : TextDirection.ltr,
         child: child ?? const SizedBox.shrink(),
       ),
-      home: page,
+      home: Material(color: const Color(0x00000000), child: page),
     ),
   );
 }
 
-void main() {
+
+/// Runs the label-doubling walk for one language. It lives in its own file and
+/// is called from one test file per language: the two walks in one process left
+/// the second one hanging after the first had finished, and a guard that stalls
+/// CI is not a guard.
+void runLabelDoubling(String lang) {
   TestWidgetsFlutterBinding.ensureInitialized();
+  testWidgets('no label repeats its title ($lang)',
+      timeout: const Timeout(Duration(minutes: 4)), (tester) async {
+    tester.view.physicalSize = const Size(kWidth, kHeight);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
 
-  for (final lang in const ['en', 'ar']) {
-    testWidgets('no label repeats its title ($lang)', (tester) async {
-      tester.view.physicalSize = const Size(kWidth, kHeight);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.reset);
-
-      SharedPreferences.setMockInitialValues({
-        'intro_seen': true,
-        'language': lang,
-        // The plate's first-entry explanation is a modal: a walk that opens it
-        // is walking the dialog, not the screen. It has its own test.
-        'plate_how_seen': true,
-      });
-      final content = await Content.load();
-      final prefs = await SharedPreferences.getInstance();
-      final controller = AppController(content: content, prefs: prefs);
-      controller.useStrings(baseStrings);
-      await controller.load();
-
-      final pages = <String, Widget Function()>{
-        'today': () => const TodayPage(),
-        'plate': () => const PlatePage(),
-        'plan': () => const PlanPage(),
-        'table': () => const TablePage(),
-        'log': () => const LogPage(),
-        'guide': () => const GuidePage(),
-        'settings': () => const SettingsPage(),
-      };
-
-      final problems = <String>[];
-      for (final entry in pages.entries) {
-        await tester.pumpWidget(_host(entry.value(), lang, controller));
-        await tester.pump(const Duration(milliseconds: 300));
-        while (tester.takeException() != null) {}
-        try {
-          problems.addAll(await _sweep(tester, '$lang ${entry.key}'));
-        } catch (e) {
-          problems.add('page $lang ${entry.key} could not be walked: $e');
-        }
-      }
-      expect(problems, isEmpty, reason: problems.join('\n'));
+    SharedPreferences.setMockInitialValues({
+      'intro_seen': true,
+      'language': lang,
+      // The plate's first-entry explanation is a modal: a walk that opens it is
+      // walking the dialog, not the screen. It has its own test.
+      'plate_how_seen': true,
     });
-  }
+    final content = await Content.load();
+    final prefs = await SharedPreferences.getInstance();
+    final controller = AppController(content: content, prefs: prefs);
+    controller.useStrings(baseStrings);
+    await controller.load();
+
+    final pages = <String, Widget Function()>{
+      'today': () => const TodayPage(),
+      'plate': () => const PlatePage(),
+      'plan': () => const PlanPage(),
+      'table': () => const TablePage(),
+      'log': () => const LogPage(),
+      'guide': () => const GuidePage(),
+      'settings': () => const SettingsPage(),
+    };
+
+    final problems = <String>[];
+    for (final entry in pages.entries) {
+      await tester.pumpWidget(_host(entry.value(), lang, controller));
+      await tester.pump(const Duration(milliseconds: 300));
+      while (tester.takeException() != null) {}
+      try {
+        problems.addAll(await _sweep(tester, '$lang ${entry.key}'));
+      } catch (e) {
+        problems.add('page $lang ${entry.key} could not be walked: $e');
+      }
+    }
+    // Leave nothing running: a ticker still alive at teardown fails the next
+    // test in this process, and a page that keeps animating keeps one alive.
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(milliseconds: 50));
+    expect(problems, isEmpty, reason: problems.join('\n'));
+  });
 }
