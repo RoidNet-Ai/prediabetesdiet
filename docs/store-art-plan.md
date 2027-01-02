@@ -1,8 +1,36 @@
-# Store art: what is generated, at what size, and with what prompt
+# Store art brief: what is generated, at what size, and with what prompt
 
-The icon is generated tonight (01:20 slot, 3 January). Everything else here waits
-for the next image slot (4 January 00:15), one generation each, prompts ready so
-the slot is generation and verification only, not discovery.
+This file is self-contained on purpose. A lane that has never seen this work
+should be able to produce every remaining store asset from this document alone.
+
+## Start here
+
+- Repo: `RoidNet-Ai/prediabetesdiet`, working copy `/workspace/build/pd`, main
+  branch. The app is prediabetesdiet: a prediabetes diet app with a plate
+  builder, a 28-day plan, a glycemic index table, a log and a guide, in English
+  and Arabic. Package `com.roidnet.prediabetesdiet`.
+- The icon is done and lives in the app: `store/icon/source-1024.png`, cut into
+  every size by `tools/make_icons.py`. Do not regenerate it unless asked.
+- Six assets remain, listed below: two Play feature graphics (English, Arabic),
+  two Apple product page headers (English, Arabic), two Apple search results
+  assets (English, Arabic).
+- **One instruction governs all of it: every asset is generated with the image
+  model. Nothing here is drawn in code, assembled in a script, or faked with
+  shapes and text. If a generation fails, generate again or report it; do not
+  substitute code.** The only code in this pipeline is `tools/make_icons.py`,
+  which cuts a generated picture into launcher sizes and invents nothing.
+- Inspect each generated file at full size before it is committed, and again at
+  25% zoom. A file whose pixels have not been looked at is not finished.
+- The image quota is shared across every lane and is small. Generate one asset
+  per call, in the order listed, and stop the moment a call returns a quota
+  error: report which assets were produced and which were not. Do not retry in
+  a loop.
+- When the images are done: commit with a message naming each asset and the
+  prompt used, push to main, and reply in issue #75 (`RoidNet-Ai/musa`) with the
+  commit and what was produced. Nothing is uploaded to Play or App Store: the
+  owner reviews first, and store records are his.
+
+## What is generated
 
 Nothing here is drawn in code. The icon is one image-model picture cut down by
 `tools/make_icons.py`; the rest are single generations at their final size.
@@ -105,3 +133,30 @@ Same as the header: Apple draws the words.
    generation adds one, it is regenerated, not cropped around.
 5. Record in the commit message what was generated, with which prompt, and what
    the check showed.
+
+## Where the files go, and how they are checked
+
+```
+store/icon/source-1024.png       the generated icon (already in the repo)
+store/icon/play-512.png          Play listing icon, cut by make_icons.py
+store/art/feature-en.png         1024x500
+store/art/feature-ar.png         1024x500
+store/art/header-en.png          3840x1646
+store/art/header-ar.png          3840x1646
+store/art/search-en.png          3840x2560
+store/art/search-ar.png          3840x2560
+```
+
+Exact size check, one line per file:
+
+```
+python3 -c "from PIL import Image;import sys;[print(p, Image.open(p).size) for p in sys.argv[1:]]" store/art/*.png
+```
+
+A file whose printed size is not the size in the table above is regenerated, not
+resized: these are single generations at final size, and a resize softens text.
+
+The existing store screenshots (`store/screenshots/play/{en,ar}/01..08.png` at
+1080x1920 and `store/screenshots/apple/{en,ar}/01..10.png` at 1290x2796) are
+built from real captures by `store/make_frames.py`. That pipeline is separate
+and already done; this brief is only the six generated assets and the icon.
