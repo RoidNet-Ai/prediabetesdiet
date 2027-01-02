@@ -125,6 +125,12 @@ android {
             // so without this file the app dies during provider startup before any
             // Dart code runs. The rule itself is in proguard-rules.pro.
             proguardFile("proguard-rules.pro")
+            // Shrink and obfuscate the Java/Kotlin side. Without this the dex is
+            // every class the SDKs ship (7.4 MB of this APK), most of it never
+            // reached; with it, the code the app runs is what ships. Resource
+            // shrinking drops the drawables and layouts nothing references.
+            isMinifyEnabled = true
+            isShrinkResources = true
         }
     }
 }

@@ -73,6 +73,7 @@ jobs:
             --target-platform android-arm64,android-x64 --split-per-abi \
             --build-name=${{ inputs.version_name }} \
             --build-number=${{ inputs.version_code }} \
+            --obfuscate --split-debug-info=build/symbols \
             --dart-define=ADMOB_PROOF=true \
             --dart-define=ADMOB_APP_ID_ANDROID=ca-app-pub-3940256099942544~3347511713 \
             --dart-define=ADMOB_BANNER_ANDROID=ca-app-pub-3940256099942544/6300978111 \
@@ -83,6 +84,11 @@ jobs:
             2>&1 | tee build.log
           ls -l build/app/outputs/flutter-apk/
           sha256sum build/app/outputs/flutter-apk/*.apk
+          # The ceiling for the file that goes to a phone is 20 MB.
+          for f in build/app/outputs/flutter-apk/*.apk; do
+            printf '%s %s bytes %s MB\n' "$(basename "$f")" "$(stat -c%s "$f")" \
+              "$(( $(stat -c%s "$f") / 1048576 ))"
+          done
 
       - name: Read the package and the launcher activity from the app
         run: |
@@ -124,6 +130,7 @@ jobs:
           path: |
             apk/
             shots/
+            build/symbols/
             logcat.txt
             drive.log
             build.log
