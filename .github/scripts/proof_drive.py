@@ -50,6 +50,33 @@ def shot(name):
     return path
 
 
+def ad_evidence(stage):
+    """Keep the app's own ad lines for this stage on the host.
+
+    The log ring buffer does not survive the reboot the locale change needs, so
+    the five placements are read out of a file the driver keeps, not out of
+    whatever logcat still holds at the end of the run.
+    """
+    r = subprocess.run(["adb", "logcat", "-d"], capture_output=True, text=True, timeout=180)
+    lines = [ln for ln in r.stdout.splitlines() if "Ads: " in ln]
+    path = os.path.join(OUT, "ads_evidence.txt")
+    with open(path, "a", encoding="utf-8") as f:
+        f.write(f"== {stage}\n")
+        for ln in lines:
+            f.write(ln.strip() + "\n")
+    print(f"ad evidence {stage}: {len(lines)} line(s)")
+
+
+def icon_evidence():
+    """The icon the APK actually carries, at the sizes a launcher draws."""
+    for name, res in (("apk_icon_192", "mipmap-xxxhdpi"), ("apk_icon_48", "mipmap-mdpi")):
+        out = os.path.join(OUT, f"{name}.png")
+        with open(out, "wb") as f:
+            subprocess.run(["unzip", "-p", "apk/app-release.apk",
+                            f"res/{res}/ic_launcher.png"], stdout=f, timeout=120)
+        print(f"icon from the apk: {out} ({os.path.getsize(out)} bytes)")
+
+
 def screen_size():
     m = re.findall(r"(\d+)x(\d+)", adb("wm", "size"))
     return (int(m[-1][0]), int(m[-1][1])) if m else (320, 640)
@@ -296,6 +323,7 @@ def main():
     # Home, with the banner above the bottom bar.
     time.sleep(3)
     shot("home_banner")
+    ad_evidence("banner")
 
     # The back rule, both halves. One press warns and stays; a pair inside the
     # two seconds leaves. The pair goes out without a screenshot between them,
@@ -342,6 +370,7 @@ def main():
     swipe_up(0.5)
     time.sleep(3)
     shot("plan_native")
+    ad_evidence("native")
 
     # The index table.
     tap("Index", "المؤشر")
@@ -361,12 +390,14 @@ def main():
     tap("Save", "حفظ")
     time.sleep(6)
     shot("interstitial_after_save")
+    ad_evidence("interstitial")
     settle_after_ad("log save")
 
     # The rewarded entry, visible before the free log runs out.
     tap("Watch and add 10", "شاهد وأضف 10")
     time.sleep(10)
     shot("rewarded")
+    ad_evidence("rewarded")
     settle_after_ad("rewarded")
 
     # The app-open placement: only a real return from the background earns it.
@@ -374,6 +405,7 @@ def main():
     time.sleep(4)
     ensure_app(settle=8)
     shot("app_open")
+    ad_evidence("app-open")
 
     # The same tour in Arabic, after the locale change restarts the device.
     set_locale("ar-SA", "اليوم")
@@ -401,6 +433,15 @@ def main():
     set_locale("en-US", "Today")
     ensure_app()
     shot("home_en_again")
+
+    # The icon, as the device draws it and as the APK carries it.
+    icon_evidence()
+    adb("input", "keyevent", "KEYCODE_HOME")
+    time.sleep(5)
+    shot("launcher_home")
+    adb("input", "swipe", str(W // 2), str(int(H * 0.85)), str(W // 2), str(int(H * 0.25)), "300")
+    time.sleep(4)
+    shot("launcher_drawer")
 
     if MISSES:
         print(f"VERDICT: {len(MISSES)} step(s) not reached")

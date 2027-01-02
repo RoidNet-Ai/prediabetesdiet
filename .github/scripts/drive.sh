@@ -30,10 +30,12 @@ ls -l shots | head -40
 # The five placements, each named by the line the app writes when it runs. A
 # screenshot shows a screen; only the log shows that the ad itself loaded or
 # showed, so each one has to appear here for the proof to be a proof.
+# The app's ad lines come from the file the driver keeps per stage: logcat's
+# ring buffer does not survive the reboot the locale change needs.
 unproven=""
 for placement in "banner loaded" "native loaded" "interstitial shown" \
                  "app-open shown" "rewarded earned"; do
-  if grep -q "Ads: ${placement}" logcat.txt; then
+  if grep -q "Ads: ${placement}" shots/ads_evidence.txt 2>/dev/null; then
     echo "proven: ${placement}"
   else
     echo "NOT PROVEN: ${placement}"
