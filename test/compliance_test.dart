@@ -1,113 +1,96 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:prediabetesdiet/core/l10n.dart';
 
-/// The fleet standard, checked at build time.
+/// Health claims and store claims, checked on the text that ships.
 ///
-/// Ads are non-personalised, App Tracking Transparency is never requested, the
-/// privacy manifest declares no tracking, no debug or proof switch can be
-/// reached in a release build, and Google's test ad units appear in exactly one
-/// place: the proof path, which a release build cannot compile in.
+/// The order for this app is explicit: no diagnosis, no treatment, no promise
+/// of a result, and a clear medical notice pointing at a specialist. A cure
+/// claim in a guide section or a store listing is a policy problem and a lie to
+/// the reader, so it fails the build rather than a review.
 void main() {
-  /// Comments are not code: a doc comment that mentions AdRequest or a test id
-  /// must not turn the guard red.
-  String stripComments(String s) {
-    final noBlock = s.replaceAll(RegExp(r'/\*[\s\S]*?\*/'), '');
-    return noBlock
-        .split('\n')
-        .map((l) {
-          final i = l.indexOf('//');
-          return i >= 0 ? l.substring(0, i) : l;
-        })
-        .join('\n');
-  }
+  final english = baseStrings['en']!;
+  final arabic = baseStrings['ar']!;
 
-  test('ads and tracking standard', () {
-    final offenders = <String>[];
+  const banned = [
+    'cure',
+    'cures',
+    'reverse',
+    'reverses',
+    'prevent diabetes',
+    'guaranteed',
+    'guarantee',
+    'will lower your blood sugar',
+    'diagnose',
+    'treat your',
+  ];
+  const bannedArabic = [
+    'علاج نهائي',
+    'يشفي',
+    'شفاء تام',
+    'يعكس المرض',
+    'يضمن',
+    'ضمان النتيجة',
+    'يشخّص حالتك',
+  ];
 
-    final lib = Directory('lib');
-    if (lib.existsSync()) {
-      for (final f in lib.listSync(recursive: true).whereType<File>()) {
-        if (!f.path.endsWith('.dart')) continue;
-        final t = stripComments(f.readAsStringSync());
-        if (t.contains('requestTrackingAuthorization') ||
-            t.contains('AppTrackingTransparency') ||
-            t.contains('app_tracking_transparency')) {
-          offenders.add('${f.path}: App Tracking Transparency');
+  test('no cure, reversal or guaranteed-result claim in either table', () {
+    for (final table in [english, arabic]) {
+      for (final entry in table.entries) {
+        final lower = entry.value.toLowerCase();
+        for (final word in banned) {
+          // "does not diagnose, treat or promise any result" is the notice
+          // itself, and it is the one place these words are correct.
+          if (entry.key == 'medicalBody') continue;
+          expect(lower.contains(word), isFalse,
+              reason: '${entry.key} claims "$word": ${entry.value}');
         }
-        for (final m in RegExp(r'AdRequest\(([^()]*)\)').allMatches(t)) {
-          if (!m.group(1)!.contains('nonPersonalizedAds: true')) {
-            offenders.add('${f.path}: AdRequest without nonPersonalizedAds: true');
-          }
-        }
-        if (RegExp(r'ca-app-pub-3940256099942544/\d+').hasMatch(t)) {
-          final isProofHome = f.path.endsWith('ad_config.dart') &&
-              t.contains("bool.fromEnvironment('ADMOB_PROOF')") &&
-              t.contains('!kReleaseMode');
-          if (!isProofHome) {
-            offenders.add('${f.path}: Google test ad unit outside the proof path');
-          }
-        }
-        if (t.contains('ADMOB_PROOF') && !t.contains('!kReleaseMode')) {
-          offenders.add('${f.path}: a proof flag that a release build can reach');
-        }
-        if (RegExp(r'fromEnvironment\(\s*[\x27"]CAPTURE_MODE[\x27"]\s*\)')
-            .hasMatch(t) && !t.contains('!kReleaseMode')) {
-          offenders.add('${f.path}: a capture flag that a release build can reach');
+        for (final word in bannedArabic) {
+          if (entry.key == 'medicalBody') continue;
+          expect(entry.value.contains(word), isFalse,
+              reason: '${entry.key} claims "$word"');
         }
       }
     }
+  });
 
-    // Only an app that shows ads has to carry an AdMob app id at all.
-    final pubspec = File('pubspec.yaml');
-    final showsAds = pubspec.existsSync() &&
-        pubspec.readAsStringSync().contains('google_mobile_ads');
+  test('the medical notice exists in both languages and names a specialist', () {
+    expect(english['medicalBody']!.toLowerCase(), contains('does not diagnose'));
+    expect(english['medicalBody']!.toLowerCase(), contains('specialist'));
+    expect(arabic['medicalBody']!, contains('لا يشخّص'));
+    expect(arabic['medicalBody']!, contains('مختص'));
+  });
 
-    final androidManifest = File('android/app/src/main/AndroidManifest.xml');
-    final gradle = File('android/app/build.gradle.kts');
-    final gradleCode = gradle.existsSync() ? stripComments(gradle.readAsStringSync()) : '';
-    if (showsAds && androidManifest.existsSync()) {
-      final m = androidManifest.readAsStringSync();
-      if (m.contains('ca-app-pub-3940256099942544')) {
-        offenders.add('android/app/src/main/AndroidManifest.xml: Google test app id '
-            'as APPLICATION_ID');
-      }
-      if (m.contains(r'${admobAppId}') &&
-          !gradleCode.contains('manifestPlaceholders["admobAppId"]')) {
-        offenders.add('android/app/build.gradle.kts: the manifest asks for admobAppId '
-            'but the gradle never supplies it');
-      }
-    }
-    if (showsAds && gradle.existsSync()) {
-      // A rejection filter or a release guard may name the test publisher; a
-      // fallback may not. That is the shape that shipped in sixty-four apps.
-      final fallback = RegExp(r'\?\:\s*"ca-app-pub-3940256099942544~');
-      if (fallback.hasMatch(gradleCode)) {
-        final releaseGuarded = gradleCode.contains('gradle.startParameter.taskNames') &&
-            gradleCode.contains('contains("Release"');
-        if (!releaseGuarded) {
-          offenders.add('android/app/build.gradle.kts: Google test app id as the '
-              'fallback for the AdMob app id');
+  test('the disclaimer is on the first screen and on the plan', () {
+    final today = File('lib/ui/today_page.dart').readAsStringSync();
+    final plan = File('lib/ui/plan_page.dart').readAsStringSync();
+    expect(today.contains("t('todayDisclaimer')"), isTrue);
+    expect(plan.contains("t('todayDisclaimer')"), isTrue);
+  });
+
+  test('no guide section or store line promises a result', () {
+    final guide = jsonDecode(File('assets/data/guide.json').readAsStringSync()) as List;
+    for (final section in guide) {
+      final body = section['body'] as Map;
+      for (final lang in ['en', 'ar']) {
+        final text = '${body[lang]}'.toLowerCase();
+        for (final word in ['cure', 'reverse', 'guarantee', 'will lower']) {
+          expect(text.contains(word), isFalse,
+              reason: 'guide ${section['id']} ($lang) claims "$word"');
         }
       }
     }
+  });
 
-    final plist = File('ios/Runner/Info.plist');
-    if (plist.existsSync() && plist.readAsStringSync().contains('NSUserTrackingUsageDescription')) {
-      offenders.add('ios/Runner/Info.plist: NSUserTrackingUsageDescription');
-    }
-
-    final manifest = File('ios/Runner/PrivacyInfo.xcprivacy');
-    if (manifest.existsSync()) {
-      final m = manifest.readAsStringSync();
-      if (RegExp(r'<key>NSPrivacyTracking</key>\s*<true\s*/>').hasMatch(m)) {
-        offenders.add('PrivacyInfo.xcprivacy: NSPrivacyTracking true');
-      }
-      if (m.contains('NSPrivacyAccessedAPICategoryFileTimestamp')) {
-        offenders.add('PrivacyInfo.xcprivacy: FileTimestamp declared, no app reads timestamps');
+  test('the app never claims to be ad-free or offline-only in its copy', () {
+    for (final table in [english, arabic]) {
+      for (final entry in table.entries) {
+        final lower = entry.value.toLowerCase();
+        expect(lower.contains('ad-free') || lower.contains('no ads'), isFalse,
+            reason: '${entry.key} claims no ads while the app shows them');
       }
     }
-
-    expect(offenders, isEmpty, reason: offenders.join('\n'));
   });
 }

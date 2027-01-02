@@ -3,8 +3,6 @@ name: Check
 # A push to main that breaks this repo must fail a check instead of landing
 # quietly. Analyze, the whole test suite and the store-compliance scan live in
 # the shared workflow; this file only decides when they run.
-# The paths are the ones that can break a build. A README edit costs nothing.
-
 on:
   push:
     branches: [main]
@@ -13,10 +11,12 @@ on:
       - "android/**"
       - "lib/**"
       - "test/**"
+      - "assets/**"
       - "pubspec.yaml"
       - "pubspec.lock"
       - "analysis_options.yaml"
       - ".github/workflows/**"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -28,3 +28,6 @@ concurrency:
 jobs:
   check:
     uses: RoidNet-Ai/roidnet-workflows/.github/workflows/flutter-check.yml@main
+
+  glyphs:
+    uses: RoidNet-Ai/roidnet-workflows/.github/workflows/glyph-coverage.yml@main

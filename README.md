@@ -1,30 +1,69 @@
-# Prediabetes Diet Plate Plan
+# Prediabetes Diet Plate Plan · حمية ما قبل السكري
 
-Flutter app (English and Arabic): plate method builder, 28-day meal plans with shopping lists, glycemic index table, weight and activity log.
+Flutter app (English and Arabic) for the prediabetes stage: build the plate,
+follow 28 days of meals with the shopping list derived from them, look up the
+glycemic index and load of 80 foods, and keep a weight and activity log you can
+edit and delete.
 
-**Status: v1.3 (guide 11 -> 13 sections, +2 original EN+AR: eating out with prediabetes, reading labels; fixed 28-day plan labels that still said 14-day). Nothing published.**
-
-> **tools/gen_data.py regenerates stale pre-v1.2 assets (14-day plan).** Extra guide sections live in `tools/extra_guide.json`; the 28-day `assets/pre/plan.json` is the source of truth. Do not run the generator without restoring the plan afterward.
+**Status: 1.0.0+2. Nothing published. No store upload, no review submission.**
 
 ## What is in it
-- Plate builder: half nonstarchy vegetables, one quarter carb foods, one quarter protein (40 foods to tap)
-- 28 days of breakfast, lunch and dinner ideas; every plan carb has a glycemic index of 55 or less; lunch and dinner differ in protein and carb each day; shopping list for week 1 and week 2
-- Glycemic index table: 80 generic foods with GI, serving and glycemic load; search and low (55 or less), medium (56 to 69), high (70 or more) filter
-- Weight and activity log (free limit 30 visible entries, rest behind Pro): change since first entry, 5% to 7% of starting weight range, minutes in the last 7 days against 150
-- Guide: 11 sections with the source named in each (5 added in this pass from CDC and NIDDK pages, kept in tools/extra_guide.json; re-run the merge after regenerating). 11 tests, including GI limits, shopping counts and log math
-- Store assets, fastlane metadata (EN/AR), AdMob and RevenueCat placeholders (pro_weekly, monthly, yearly, lifetime)
 
-## Sources
-- NIDDK, Healthy Living with Diabetes (plate method): https://www.niddk.nih.gov/health-information/diabetes/overview/diet-eating-physical-activity
-- CDC, Diabetes meal planning: https://www.cdc.gov/diabetes/healthy-eating/diabetes-meal-planning.html
-- CDC, Prediabetes and the National DPP (5% to 7% weight loss, 150 minutes a week): https://cdc.gov/diabetes/prevention-type-2/prediabetes-prevent-type-2.html
-- Glycemic index values: Harvard Health Publishing, glycemic index and glycemic load for 100 foods (cites the 2008 international tables). A university publisher, not a government source.
-- The medium band (56 to 69) is the in-between range; low and high cut-offs are stated by Harvard.
+- **Plate builder**: 40 foods in three parts. Half vegetables, a quarter
+  carbohydrate, a quarter protein. The app reads back the highest glycemic index
+  among the carbohydrate foods chosen, and says whether the plate is balanced.
+- **28-day plan**: breakfast, lunch and dinner every day; every carbohydrate in
+  the plan has an index of 55 or less (a test enforces it); the shopping list for
+  each week is derived from the plan, not typed beside it.
+- **Glycemic index table**: 80 foods with index, serving and load, searchable,
+  filtered by the three bands Harvard Health publishes (55 or less, 56 to 69,
+  70 or more).
+- **Weight and activity log**: add, edit and delete any line; change since the
+  first entry; the 5% to 7% band; minutes in the last 7 days against 150. Free
+  log holds 30 entries; Pro removes the limit, and a rewarded view adds 10.
+- **Guide**: 13 short sections, each naming the page its facts come from.
+- **Onboarding**, a first-entry explanation of the plate method, a daily
+  reminder, and the standard shell: double-press to exit on home, back from a
+  tab goes home, a slim bottom bar with the banner above it, and the paywall
+  after onboarding with the launch price on its first close.
 
 ## Not included
-- No calories, carb grams or portion weights in the plans
-- No cure or reversal claims; general information, not medical advice
-- No charts, no export, no CI, no signing keys
 
-## Source differences
-CDC lists age 45 or older as a risk factor for prediabetes and type 2; NIDDK lists age 35 or older for insulin resistance and prediabetes. Shown as published, none picked. The National DPP is a US program.
+- No diagnosis, no treatment, no promise of a result. The medical notice is on
+  the first screen, the plan and the settings, and points at a specialist.
+- No calories, no carb grams, no portion weights.
+- No account, no server: everything stays on the phone.
+- No AdMob record yet: the five placements are proved on Google's test units
+  (see `docs/products-proposal.md`).
+
+## Sources
+
+- NIDDK, healthy living with diabetes (plate method):
+  https://www.niddk.nih.gov/health-information/diabetes/overview/diet-eating-physical-activity
+- CDC, diabetes meal planning:
+  https://www.cdc.gov/diabetes/healthy-eating/diabetes-meal-planning.html
+- CDC, prediabetes and the National DPP (5% to 7%, 150 minutes):
+  https://www.cdc.gov/diabetes/prevention-type-2/prediabetes-prevent-type-2.html
+- CDC, risk factors: https://www.cdc.gov/diabetes/risk-factors/index.html
+- CDC, National Diabetes Prevention Program:
+  https://www.cdc.gov/diabetes-prevention/index.html
+- NIDDK, tests and diagnosis:
+  https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis
+- NIDDK, preventing type 2 diabetes:
+  https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-type-2-diabetes
+- Glycemic index and load values: Harvard Health, glycemic index and glycemic
+  load for 100+ foods:
+  https://www.harvardhealth.org/diseases-and-conditions/glycemic-index-and-glycemic-load-for-100-foods
+
+## Gates
+
+`flutter analyze` clean, and the suite runs the owner-rules guard, the
+label-doubling walk in both languages, the glyph-coverage guard, the content
+tests (28 days, three meals, index of 55 or less, 13 sourced sections), the log
+tests and the exit-guard tests.
+
+```bash
+flutter pub get
+flutter analyze
+flutter test
+```

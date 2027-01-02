@@ -1,0 +1,38 @@
+{
+  "CDC-P": {
+    "title": "CDC, Prediabetes and the National DPP",
+    "url": "https://www.cdc.gov/diabetes/prevention-type-2/prediabetes-prevent-type-2.html"
+  },
+  "CDC-M": {
+    "title": "CDC, Diabetes meal planning",
+    "url": "https://www.cdc.gov/diabetes/healthy-eating/diabetes-meal-planning.html"
+  },
+  "CDC-R": {
+    "title": "CDC, Diabetes risk factors",
+    "url": "https://www.cdc.gov/diabetes/risk-factors/index.html"
+  },
+  "CDC-D": {
+    "title": "CDC, National Diabetes Prevention Program",
+    "url": "https://www.cdc.gov/diabetes-prevention/index.html"
+  },
+  "NIDDK-H": {
+    "title": "NIDDK, Healthy living with diabetes (plate method)",
+    "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/diet-eating-physical-activity"
+  },
+  "NIDDK-I": {
+    "title": "NIDDK, Diabetes tests and diagnosis",
+    "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis"
+  },
+  "NIDDK-V": {
+    "title": "NIDDK, Preventing type 2 diabetes",
+    "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-type-2-diabetes"
+  },
+  "GI": {
+    "title": "Harvard Health, glycemic index and glycemic load for 100+ foods",
+    "url": "https://www.harvardhealth.org/diseases-and-conditions/glycemic-index-and-glycemic-load-for-100-foods"
+  },
+  "APP": {
+    "title": "How this app works",
+    "url": ""
+  }
+}

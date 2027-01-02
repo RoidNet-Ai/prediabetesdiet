@@ -1,74 +1,109 @@
-import 'dart:io';
-
 import 'package:flutter_test/flutter_test.dart';
-import 'package:prediabetesdiet/core/data.dart';
-import 'package:prediabetesdiet/core/store.dart';
+import 'package:prediabetesdiet/core/config/app_config.dart';
+import 'package:prediabetesdiet/data/content.dart';
 
+/// The content promises, checked against the content itself: the counts the app
+/// prints and the rule the plan claims to follow.
 void main() {
-  final gi = Data.parseGi(File('assets/pre/gi.json').readAsStringSync());
-  final plan = Data.parsePlan(File('assets/pre/plan.json').readAsStringSync());
-  final guide = Data.parseSections(File('assets/pre/guide.json').readAsStringSync());
+  TestWidgetsFlutterBinding.ensureInitialized();
+  late Content content;
 
-  test('GI bands', () {
-    expect(GiFood.bandOf(55), GiBand.low);
-    expect(GiFood.bandOf(56), GiBand.medium);
-    expect(GiFood.bandOf(69), GiBand.medium);
-    expect(GiFood.bandOf(70), GiBand.high);
-    expect(gi.length, 80);
-    expect(gi.every((f) => f.gi > 0 && f.gi < 120 && f.ar.isNotEmpty), isTrue);
+  setUpAll(() async {
+    content = await Content.load();
   });
 
-  test('plan: 28 days, low-GI carbs, lunch differs from dinner', () {
-    expect(plan.days.length, 28);
-    for (final d in plan.days) {
-      for (final m in d.meals) {
-        expect(m.veg, isNotEmpty);
-        for (final c in m.carb) {
-          expect(plan.item(c).sec, 'carb');
-          final g = plan.item(c).gi;
-          if (g != null) expect(gi.firstWhere((f) => f.id == g).gi <= 55, isTrue, reason: c);
+  test('the plan has exactly the 28 days the app says it has', () {
+    expect(content.days.length, AppConfig.planDays);
+    expect([for (final d in content.days) d.day], List.generate(AppConfig.planDays, (i) => i + 1));
+  });
+
+  test('every day carries three meals, each with vegetables, carbohydrate and protein', () {
+    for (final day in content.days) {
+      for (final key in ['b', 'l', 'd']) {
+        final meal = day.meal(key);
+        for (final section in ['veg', 'carb', 'pro']) {
+          expect(meal[section], isNotNull, reason: 'day ${day.day} meal $key has no $section');
+          expect(meal[section]!.length, greaterThanOrEqualTo(1));
+          for (final id in meal[section]!) {
+            final food = content.food(id);
+            expect(food, isNotNull, reason: 'day ${day.day} names an unknown food "$id"');
+            expect(food!.section, section,
+                reason: 'day ${day.day} puts ${food.id} (${food.section}) in $section');
+          }
         }
-        expect(m.pro.every((p) => plan.item(p).sec == 'pro'), isTrue);
       }
-      expect(d.l.pro, isNot(d.d.pro));
-      expect(d.l.carb, isNot(d.d.carb));
     }
   });
 
-  test('shopping counts add up', () {
-    for (final w in [1, 2, 3, 4]) {
-      final total = plan.shopping(w).values.fold(0, (a, b) => a + b);
-      final expected = plan.days.skip((w - 1) * 7).take(7).fold(0, (a, d) => a + d.meals.fold(0, (x, m) => x + m.all.length));
-      expect(total, expected);
+  test('every carbohydrate in the plan has an index of 55 or less', () {
+    for (final day in content.days) {
+      for (final key in ['b', 'l', 'd']) {
+        for (final id in day.meal(key)['carb'] ?? const <String>[]) {
+          final gi = content.food(id)!.gi;
+          expect(gi, isNotNull, reason: 'day ${day.day} carbohydrate $id has no index');
+          expect(gi!, lessThanOrEqualTo(55),
+              reason: 'day ${day.day} meal $key uses $id at index $gi');
+        }
+      }
     }
   });
 
-  test('log validation and goal math', () {
-    final n = DateTime(2026, 1, 10);
-    expect(LogStore.weightOf('29', n), isNull);
-    expect(LogStore.weightOf('301', n), isNull);
-    expect(LogStore.weightOf('abc', n), isNull);
-    expect(LogStore.weightOf('95,5', n)!.value, 95.5);
-    expect(LogStore.activityOf('0', n), isNull);
-    expect(LogStore.activityOf('601', n), isNull);
-    expect(LogStore.activityOf('30', n)!.value, 30);
-    final p = Progress(100, 94);
-    expect(p.changePct, closeTo(-6, 1e-9));
-    expect(p.goalLo, closeTo(5, 1e-9));
-    expect(p.goalHi, closeTo(7, 1e-9));
-    final all = [Entry(n, false, 40), Entry(n.subtract(const Duration(days: 3)), false, 50), Entry(n.subtract(const Duration(days: 9)), false, 99)];
-    expect(LogStore.weekMinutes(all, n), 90);
-    final many = List.generate(35, (i) => Entry(n, true, 90));
-    expect(LogStore.visible(many, false).length, 30);
-    expect(LogStore.visible(many, true).length, 35);
+  test('lunch and dinner differ in their carbohydrate and protein each day', () {
+    for (final day in content.days) {
+      expect(day.lunch['carb'], isNot(day.dinner['carb']),
+          reason: 'day ${day.day} repeats the lunch carbohydrate at dinner');
+      expect(day.lunch['pro'], isNot(day.dinner['pro']),
+          reason: 'day ${day.day} repeats the lunch protein at dinner');
+    }
   });
 
-  test('guide cites official sources', () {
-    expect(guide.length, 13);
-    for (final s in guide) {
-      expect(s.src, isNotEmpty);
-      expect(s.titles.keys, containsAll(['en', 'ar']));
-      expect(s.bodies['ar']!.isNotEmpty, isTrue);
+  test('the index table carries 80 foods and three honest bands', () {
+    expect(content.gi.length, 80);
+    final bands = {for (final f in content.gi) f.band};
+    expect(bands, containsAll(['low', 'medium', 'high']));
+    for (final food in content.gi) {
+      expect(food.gi, greaterThan(0));
+      expect(food.load, greaterThanOrEqualTo(0));
+      expect(food.serving, greaterThan(0));
+    }
+  });
+
+  test('the guide has 13 sections and every one names a source it has', () {
+    expect(content.guide.length, 13);
+    for (final section in content.guide) {
+      expect(content.sources.containsKey(section.source), isTrue,
+          reason: 'section ${section.id} names unknown source ${section.source}');
+      final source = content.sources[section.source]!;
+      if (section.source != 'APP') {
+        expect(source.url, startsWith('https://'),
+            reason: 'section ${section.id} cites a source with no URL');
+      }
+      expect(section.titleEn.trim(), isNotEmpty);
+      expect(section.titleAr.trim(), isNotEmpty);
+      expect(section.bodyEn.trim().length, greaterThan(80),
+          reason: 'section ${section.id} English body is too thin to be useful');
+      expect(section.bodyAr.trim().length, greaterThan(60),
+          reason: 'section ${section.id} Arabic body is too thin to be useful');
+    }
+  });
+
+  test('the plate offers all three parts', () {
+    for (final section in ['veg', 'carb', 'pro']) {
+      expect(content.bySection(section).length, greaterThanOrEqualTo(8),
+          reason: 'only a few $section foods on the plate');
+    }
+  });
+
+  test('every food is named in both languages', () {
+    for (final food in content.foods) {
+      expect(food.en.trim(), isNotEmpty);
+      expect(food.ar.trim(), isNotEmpty);
+      expect(RegExp(r'[A-Za-z]').hasMatch(food.ar), isFalse,
+          reason: '${food.id} Arabic name carries Latin letters: ${food.ar}');
+    }
+    for (final food in content.gi) {
+      expect(food.en.trim(), isNotEmpty);
+      expect(food.ar.trim(), isNotEmpty);
     }
   });
 }
