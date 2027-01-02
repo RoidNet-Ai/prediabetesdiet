@@ -104,25 +104,25 @@ def icon_evidence():
         if size < 200:
             MISSES.append((f"icon {name}",))
 
+    # An adaptive icon is compiled binary XML inside the APK, so the layers are
+    # found through the resource table, by name, rather than by reading it.
+    dump = subprocess.run([aapt, "dump", "resources", "apk/app-release.apk"],
+                          capture_output=True, text=True, timeout=180).stdout
+    found = re.findall(
+        r"resource 0x[0-9a-f]+ (?:drawable|mipmap)/([A-Za-z0-9_]*ic_launcher[A-Za-z0-9_]*)\s*\n"
+        r"\s*\(\) \(file\) (\S+\.png)", dump)
+    if found:
+        for nm, f in found:
+            save(f"apk_icon_{nm}", f)
+        return
     entry = icons.get("480") or (sorted(icons.values())[-1] if icons else None)
     if not entry:
         print("the apk's manifest names no application icon")
         MISSES.append(("icon entry",))
         return
     if entry.endswith(".xml"):
-        # An adaptive icon: the manifest points at XML, and the two layers are
-        # the drawables it names.
-        xml = subprocess.run(["unzip", "-p", "apk/app-release.apk", entry],
-                             capture_output=True, text=True, timeout=120).stdout
-        names = re.findall(r"@(?:drawable|mipmap)/([A-Za-z0-9_]+)", xml)
-        print(f"adaptive icon {entry} names {names}")
-        for nm in names:
-            f = resource_file(nm, "drawable") or resource_file(nm, "mipmap")
-            if f:
-                save(f"apk_icon_{nm}", f)
-            else:
-                print(f"could not resolve {nm} in the apk")
-                MISSES.append((f"icon {nm}",))
+        print(f"adaptive icon {entry} but its layers are not named in the resources")
+        MISSES.append(("icon layers",))
         return
     save("apk_icon_480", entry)
 
