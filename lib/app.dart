@@ -68,6 +68,9 @@ class _RoidAppState extends State<RoidApp> with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     final resumed = state == AppLifecycleState.resumed;
+    // Named so the proof lane can tell a refused app-open from one that never
+    // reached the app at all.
+    debugPrint('Ads: lifecycle ${state.name}');
     if (resumed != _resumed) setState(() => _resumed = resumed);
     // The app-open placement: only a real return earns an ad, and the policy
     // decides what counts as one. Nothing here waits for the ad.

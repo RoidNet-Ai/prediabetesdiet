@@ -68,13 +68,37 @@ def ad_evidence(stage):
 
 
 def icon_evidence():
-    """The icon the APK actually carries, at the sizes a launcher draws."""
-    for name, res in (("apk_icon_192", "mipmap-xxxhdpi"), ("apk_icon_48", "mipmap-mdpi")):
+    """The icon the APK actually carries, at the sizes a launcher draws.
+
+    The resource path cannot be guessed: a shrunk APK renames its drawables, so
+    the entry is read out of the APK's own manifest with aapt2.
+    """
+    import glob
+    aapt = None
+    for root in (os.environ.get("ANDROID_HOME", ""), os.environ.get("ANDROID_SDK_ROOT", "")):
+        if root:
+            found = sorted(glob.glob(os.path.join(root, "build-tools", "*", "aapt2")))
+            if found:
+                aapt = found[-1]
+                break
+    if not aapt:
+        print("no aapt2: the icon cannot be read out of the APK")
+        MISSES.append(("aapt2",))
+        return
+    r = subprocess.run([aapt, "dump", "badging", "apk/app-release.apk"],
+                       capture_output=True, text=True, timeout=120)
+    icons = dict(re.findall(r"application-icon-(\d+):'([^']+)'", r.stdout))
+    wanted = (("apk_icon_48", "160"), ("apk_icon_192", "480"), ("apk_icon_640", "640"))
+    for name, density in wanted:
+        entry = icons.get(density) or icons.get(sorted(icons)[-1] if icons else "")
+        if not entry:
+            print(f"no icon at density {density} in the apk")
+            MISSES.append((f"icon {density}",))
+            continue
         out = os.path.join(OUT, f"{name}.png")
         with open(out, "wb") as f:
-            subprocess.run(["unzip", "-p", "apk/app-release.apk",
-                            f"res/{res}/ic_launcher.png"], stdout=f, timeout=120)
-        print(f"icon from the apk: {out} ({os.path.getsize(out)} bytes)")
+            subprocess.run(["unzip", "-p", "apk/app-release.apk", entry], stdout=f, timeout=120)
+        print(f"icon from the apk at {density}: {entry} -> {out} ({os.path.getsize(out)} bytes)")
 
 
 def screen_size():

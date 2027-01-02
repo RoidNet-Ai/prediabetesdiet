@@ -76,6 +76,10 @@ class _NativeAdCardState extends State<NativeAdCard> {
           });
         },
       ),
+      // The documented request for an AdMob native ad: options are explicit
+      // rather than left to the SDK default, which is what the first attempts
+      // reported as an internal error.
+      nativeAdOptions: NativeAdOptions(),
       factoryId: 'listTile',
     );
     _ad = ad;

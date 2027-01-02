@@ -108,12 +108,17 @@ class AdBreaks {
   /// Called when the app comes back to the foreground. The app-open ad is the
   /// placement users call a pop-up, so it only runs for a real return.
   static Future<void> onResumed() async {
-    if (_off || !AdConfig.placementOn(AdConfig.appOpenUnitId)) return;
+    if (_off || !AdConfig.placementOn(AdConfig.appOpenUnitId)) {
+      debugPrint('Ads: app-open off (off=$_off)');
+      return;
+    }
     if (!policy.canShowAppOpen(pro: Billing.isPro.value, ready: AdsInit.adsReady.value)) {
+      debugPrint('Ads: app-open refused by the policy');
       return;
     }
     final ready = _appOpen ?? await _loadAppOpen();
     if (ready == null) {
+      debugPrint('Ads: app-open not ready, no ad for this return');
       policy.clearBackground();
       return;
     }
