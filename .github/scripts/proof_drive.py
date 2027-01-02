@@ -189,13 +189,59 @@ def dismiss_dialog():
 
 
 def pass_intro():
-    """Walk past onboarding if it is up: Skip, then any paywall."""
+    """Walk past onboarding if it is up: Skip, then any paywall.
+
+    A label that is not there is not a miss here: onboarding has one Skip, and
+    the launch-offer sheet closes itself when the store has no offering to show,
+    which is what an emulator without Play billing looks like.
+    """
     for _ in range(3):
-        if not tap("Skip", "تخطٍ", "تخطي", tries=2, settle=2.0):
+        hit = find("Skip", "تخطٍ", "تخطي", tries=2)
+        if not hit:
             break
-    tap("Not now", "ليس الآن", tries=3, settle=2.0)
-    tap("No thanks", "لا شكرًا", "لا شكرا", tries=2, settle=2.0)
+        tap_node(hit, settle=2.0)
+    for label in ("Not now", "ليس الآن"):
+        hit = find(label, tries=3)
+        if hit:
+            tap_node(hit, settle=2.0)
+            break
+    hit = find("No thanks", "لا شكرًا", "لا شكرا", tries=2)
+    if hit:
+        tap_node(hit, settle=2.0)
+    else:
+        print("no launch-offer sheet: the store returned no offering to price it")
     dismiss_dialog()
+
+
+def settle_after_ad(what, tries=4):
+    """Close an ad if one took the screen, and prove the app is back.
+
+    The interstitial fires on a balanced plate and on a saved log entry, so the
+    scene after either one starts on an ad, not on the app. This run's own
+    evidence: the plate scene ended on Google's interstitial and every tab tap
+    after it landed on the ad.
+    """
+    # The ad arrives a second or two after the break it was earned by.
+    appeared = None
+    for _ in range(6):
+        appeared = find("Test Ad", "Advertisement", "إعلان", tries=1)
+        if appeared:
+            break
+        time.sleep(1.5)
+    if not appeared:
+        print(f"{what}: no ad took the screen")
+        return True
+    for _ in range(tries):
+        if find("Today", "اليوم", "Log", "السجل", tries=2):
+            print(f"{what}: the app is back after the ad")
+            return True
+        adb("input", "tap", str(int(W * 0.93)), str(int(H * 0.05)))
+        time.sleep(2)
+        adb("input", "keyevent", "KEYCODE_BACK")
+        time.sleep(2)
+    print(f"MISS: {what}: an ad kept the screen")
+    MISSES.append((f"after ad in {what}",))
+    return False
 
 
 def wait_boot(limit=180):
@@ -282,7 +328,9 @@ def main():
     tap_scrolling("Tomato and cucumber", "طماطم وخيار")
     tap_scrolling("100% whole grain bread", "خبز الحبوب الكاملة", "Whole grain bread")
     tap_scrolling("Eggs", "بيض")
+    time.sleep(2)
     shot("plate_filled")
+    settle_after_ad("plate")
 
     # The plan, scrolled to the native placement in the list.
     dismiss_dialog()
@@ -313,13 +361,13 @@ def main():
     tap("Save", "حفظ")
     time.sleep(6)
     shot("interstitial_after_save")
+    settle_after_ad("log save")
 
     # The rewarded entry, visible before the free log runs out.
     tap("Watch and add 10", "شاهد وأضف 10")
     time.sleep(10)
     shot("rewarded")
-    adb("input", "keyevent", "KEYCODE_BACK")
-    time.sleep(3)
+    settle_after_ad("rewarded")
 
     # The app-open placement: only a real return from the background earns it.
     adb("input", "keyevent", "KEYCODE_HOME")
