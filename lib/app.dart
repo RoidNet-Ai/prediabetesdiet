@@ -140,13 +140,8 @@ class _RootShellState extends State<RootShell> {
   /// The tabs, in order. Home is index 0, and the back rule depends on that.
   static const List<String> _nav = ['today', 'plate', 'plan', 'table', 'log'];
 
-  static const Map<String, Widget> _pages = {
-    'today': TodayPage(),
-    'plate': PlatePage(),
-    'plan': PlanPage(),
-    'table': TablePage(),
-    'log': LogPage(),
-  };
+  /// The plate tab's position in [_nav], which is what tells it it is on screen.
+  static const int _plateIndex = 1;
 
   static IconData _icon(String id, bool selected) => switch (id) {
         'today' => selected ? Icons.today : Icons.today_outlined,
@@ -200,7 +195,13 @@ class _RootShellState extends State<RootShell> {
           bottom: false,
           child: IndexedStack(
             index: _index,
-            children: [for (final id in _nav) _pages[id] ?? const SizedBox.shrink()],
+            children: [
+              const TodayPage(),
+              PlatePage(visible: _index == _plateIndex),
+              const PlanPage(),
+              const TablePage(),
+              const LogPage(),
+            ],
           ),
         ),
         bottomNavigationBar: Column(

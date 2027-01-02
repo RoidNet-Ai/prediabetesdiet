@@ -25,10 +25,28 @@ grep -E "Ads: " logcat.txt | sort | uniq -c
 echo "== fatal"
 grep -c "FATAL EXCEPTION" logcat.txt
 echo "== shots"
-ls -l shots | head -30
+ls -l shots | head -40
+
+# The five placements, each named by the line the app writes when it runs. A
+# screenshot shows a screen; only the log shows that the ad itself loaded or
+# showed, so each one has to appear here for the proof to be a proof.
+unproven=""
+for placement in "banner loaded" "native loaded" "interstitial shown" \
+                 "app-open shown" "rewarded earned"; do
+  if grep -q "Ads: ${placement}" logcat.txt; then
+    echo "proven: ${placement}"
+  else
+    echo "NOT PROVEN: ${placement}"
+    unproven="${unproven} ${placement}"
+  fi
+done
 
 if [ "${status}" -ne 0 ]; then
   echo "VERDICT: the driver reported a failure (${status})"
   exit "${status}"
 fi
-echo "VERDICT: the driver completed"
+if [ -n "${unproven}" ]; then
+  echo "VERDICT: placements with no evidence:${unproven}"
+  exit 1
+fi
+echo "VERDICT: the driver completed and all five placements ran"

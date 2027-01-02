@@ -11,11 +11,17 @@ import 'widgets.dart';
 /// The plate builder: three parts, foods tapped into them, and the index of the
 /// carbohydrate chosen. One screen, one job, no counting.
 class PlatePage extends StatefulWidget {
-  const PlatePage({super.key, this.standalone = false});
+  const PlatePage({super.key, this.standalone = false, this.visible = true});
 
   /// True when opened from the first screen rather than from the tab: the
   /// standalone route carries its own back button.
   final bool standalone;
+
+  /// True while this tab is the one on screen. The tabs live in an IndexedStack,
+  /// so this page is built at launch even though nobody has opened it: the
+  /// first-use explanation waits for the tab instead of landing on top of the
+  /// paywall, which is the first thing after onboarding.
+  final bool visible;
 
   @override
   State<PlatePage> createState() => _PlatePageState();
@@ -28,7 +34,17 @@ class _PlatePageState extends State<PlatePage> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _maybeExplain());
+    if (widget.visible) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _maybeExplain());
+    }
+  }
+
+  @override
+  void didUpdateWidget(PlatePage old) {
+    super.didUpdateWidget(old);
+    if (widget.visible && !old.visible) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _maybeExplain());
+    }
   }
 
   /// The plate method is explained once, on first entry, and reachable again
@@ -111,7 +127,10 @@ class _PlatePageState extends State<PlatePage> {
                 ),
               ),
               const SizedBox(width: 8),
-              Pill(text: s.t('plateCount', {'n': '$count'}), tone: PillTone.neutral),
+              Pill(
+                text: s.t(count == 1 ? 'plateCountOne' : 'plateCount', {'n': '$count'}),
+                tone: PillTone.neutral,
+              ),
             ],
           ),
           const SizedBox(height: 14),
