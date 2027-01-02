@@ -1,4 +1,4 @@
-package com.roidnet.weddingledger
+package com.roidnet.prediabetesdiet
 
 import android.content.Context
 import android.view.LayoutInflater

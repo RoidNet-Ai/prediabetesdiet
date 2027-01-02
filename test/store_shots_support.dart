@@ -173,6 +173,21 @@ void captureStoreShots(String lang) {
       await _pumpPage(tester, controller, key, entry.value(), arabic: arabic);
       await _shoot(tester, key, '${entry.key}_$lang');
     }
+
+    // Two scrolled views and one empty plate, so the Apple set has ten distinct
+    // screens rather than the same seven twice.
+    for (final entry in <String, (Widget, double)>{
+      '03b_plan_shopping': (const PlanPage(), 620),
+      '04b_index_list': (const TablePage(), 420),
+    }.entries) {
+      await _pumpPage(tester, controller, key, entry.value.$1, arabic: arabic);
+      await tester.drag(find.byType(Scrollable).first, Offset(0, -entry.value.$2));
+      await tester.pump(const Duration(milliseconds: 400));
+      await _shoot(tester, key, '${entry.key}_$lang');
+    }
+    await controller.clearPlate();
+    await _pumpPage(tester, controller, key, const PlatePage(), arabic: arabic);
+    await _shoot(tester, key, '02b_plate_empty_$lang');
     await tester.pumpWidget(const SizedBox.shrink());
   });
 }
