@@ -90,7 +90,7 @@ class TodayPage extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Figure(
-                        value: '${latest.weight!.toStringAsFixed(1)}',
+                        value: latest.weight!.toStringAsFixed(1),
                         label: s.t('todayWeight'),
                       ),
                     ),
