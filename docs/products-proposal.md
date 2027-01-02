@@ -3,13 +3,18 @@
 Written 2 January 2027 for the order that asked for products matched across
 Google Play, the App Store and RevenueCat with a competitor study.
 
-**The RevenueCat side is created.** He told Instinct on 28 November 2026 that
-products and prices per app are Instinct's call from competitor research, and
-the three builds that closed on 1 January (#67, #68, #69) each created their own
-RevenueCat project and products on that basis. This app's project was created on
-that standing authority, not under item 7 of the order: item 7 is read as "do
-not change a product, price, region or release type that already exists without
-raising it", which is not the case for an app with nothing anywhere.
+**What was created, and when.** A RevenueCat project with ten products, the
+`pro` entitlement and the two offerings was created at about 12:40 local time on
+2 January, under the standing authority given on 28 November 2026 (products and
+prices per app are Instinct's call from competitor research) and following the
+precedent of #67, #68 and #69.
+
+At 12:41 the same day, before this lane had reported, Musa wrote on #73 that no
+product or price is to be created by an agent in Google, Apple or RevenueCat, and
+that the product and price matrix stays a documented proposal. Her instruction
+governs. Nothing was created in any of the three systems after it, nothing was
+deleted either (a RevenueCat project holds no price and no store record, and the
+paywall fails closed without them), and nothing further will be built on it.
 
 What the Play and App Store records still need is the owner, because only he can
 create an app record in either console, and AdMob has no create endpoint at all.
