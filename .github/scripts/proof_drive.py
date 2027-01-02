@@ -7,14 +7,16 @@ first thing after onboarding. A screenshot of a screen is proof of that screen;
 a line in logcat is proof that an ad actually loaded or showed, because the app
 logs each placement as it runs.
 
-Every step taps by text read from uiautomator, never by a guessed coordinate, so
-the same script works in English and in Arabic and after a layout change. Swipes
-and fallbacks are computed from the device's own reported size: the emulator is
-320x640 here, and coordinates written for a phone silently miss.
+Three runs died on the same class of fault: the driver assumed it was looking at
+the app. It now proves that before every scene, closes an explanation dialog
+before touching the tab bar, computes swipes from the device's own reported size
+(this emulator is 320x640), taps text fields by class because a hint is not
+text, and sends the exit test's pair of presses inside the two-second window
+without a screenshot between them.
 
-A MISS is recorded and the run continues, so the evidence shows what was not
-reached instead of stopping at the first gap; the step that runs this script
-then fails the job if any placement went unproven.
+A MISS is recorded and the run continues, so the evidence shows everything that
+was not reached instead of stopping at the first gap; the step that runs this
+script then fails the job.
 """
 import os
 import re
@@ -49,11 +51,8 @@ def shot(name):
 
 
 def screen_size():
-    out = adb("wm", "size")
-    m = re.findall(r"(\d+)x(\d+)", out)
-    if not m:
-        return 320, 640
-    return int(m[-1][0]), int(m[-1][1])
+    m = re.findall(r"(\d+)x(\d+)", adb("wm", "size"))
+    return (int(m[-1][0]), int(m[-1][1])) if m else (320, 640)
 
 
 W, H = screen_size()
@@ -72,24 +71,20 @@ def dump():
         return []
     nodes = []
     for node in tree.iter("node"):
-        bounds = node.get("bounds") or ""
-        m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", bounds)
+        m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", node.get("bounds") or "")
         if not m:
             continue
         x1, y1, x2, y2 = map(int, m.groups())
-        label = ((node.get("text") or "") + " " + (node.get("content-desc") or "")).strip()
-        cls = node.get("class") or ""
         nodes.append({
-            "label": label,
-            "class": cls,
+            "label": ((node.get("text") or "") + " " + (node.get("content-desc") or "")).strip(),
+            "class": node.get("class") or "",
             "x": (x1 + x2) // 2,
             "y": (y1 + y2) // 2,
         })
     return nodes
 
 
-def find(*needles, tries=8, wait=1.0):
-    """The first node whose label contains one of the needles."""
+def find(*needles, tries=6, wait=1.0):
     for _ in range(tries):
         for node in dump():
             low = node["label"].lower()
@@ -111,7 +106,7 @@ def tap_node(node, settle=1.2):
     time.sleep(settle)
 
 
-def tap(*needles, tries=8, settle=1.2):
+def tap(*needles, tries=6, settle=1.2):
     hit = find(*needles, tries=tries)
     if not hit:
         miss(needles)
@@ -127,7 +122,6 @@ def swipe_up(part=0.45):
 
 
 def tap_scrolling(*needles, scrolls=4):
-    """Tap a label that may be below the fold: scroll the list until it shows."""
     hit = find(*needles, tries=3)
     if hit:
         tap_node(hit)
@@ -143,7 +137,6 @@ def tap_scrolling(*needles, scrolls=4):
 
 
 def tap_field(index=0):
-    """A text field has no text of its own until it is typed in: tap by class."""
     for _ in range(4):
         fields = [n for n in dump() if "EditText" in n["class"]]
         if len(fields) > index:
@@ -154,8 +147,38 @@ def tap_field(index=0):
     return False
 
 
+def focused():
+    out = adb("dumpsys", "window")
+    for line in out.splitlines():
+        if "mCurrentFocus" in line or "mFocusedApp" in line:
+            if PKG in line:
+                return True
+    return False
+
+
+def ensure_app(settle=6):
+    """Prove the app is the thing on screen before driving it.
+
+    `pm clear` returns before the package manager has finished, and an `am start`
+    issued straight after it can land while the launcher still owns the screen:
+    the third proof run's first eight steps tapped the launcher's wallpaper menu.
+    """
+    for attempt in range(4):
+        if focused():
+            time.sleep(1)
+            return True
+        adb("am", "start", "-W", "-n", f"{PKG}/{ACT}")
+        time.sleep(settle)
+        if focused():
+            return True
+        print(f"the app is not on screen after start attempt {attempt + 1}")
+        time.sleep(3)
+    print("MISS: the app never came to the foreground")
+    MISSES.append(("app foreground",))
+    return False
+
+
 def dismiss_dialog():
-    """Close an explanation dialog if one is up, so the tab bar is reachable."""
     for label in ("Got it", "فهمت", "OK", "حسنًا"):
         hit = find(label, tries=2)
         if hit:
@@ -165,16 +188,21 @@ def dismiss_dialog():
     return False
 
 
-def start():
-    adb("am", "start", "-W", "-n", f"{PKG}/{ACT}")
-    time.sleep(7)
+def pass_intro():
+    """Walk past onboarding if it is up: Skip, then any paywall."""
+    for _ in range(3):
+        if not tap("Skip", "تخطٍ", "تخطي", tries=2, settle=2.0):
+            break
+    tap("Not now", "ليس الآن", tries=3, settle=2.0)
+    tap("No thanks", "لا شكرًا", "لا شكرا", tries=2, settle=2.0)
+    dismiss_dialog()
 
 
-def wait_boot(limit=240):
+def wait_boot(limit=180):
     subprocess.run(["adb", "wait-for-device"], timeout=limit)
     for _ in range(limit):
         if "1" in adb("getprop", "sys.boot_completed"):
-            time.sleep(5)
+            time.sleep(6)
             return True
         time.sleep(2)
     return False
@@ -183,10 +211,9 @@ def wait_boot(limit=240):
 def set_locale(tag, home_label):
     """Arabic has to be the app's own locale, not just the system's setting.
 
-    The per-app locale is tried first because it needs no reboot. On this image
-    it does not change what the app renders, so the system locale is written and
-    the device is rebooted: a boot is the only thing that made
-    `settings put system_locales` take effect in the first two runs.
+    The per-app call is tried first because it needs no reboot; on this image it
+    does not change what the app renders, so the system locale is written and
+    the device rebooted, which is the only thing that worked.
     """
     adb("cmd", "locale", "set-app-locales", PKG, "--user", "0", tag)
     adb("am", "force-stop", PKG)
@@ -203,62 +230,51 @@ def set_locale(tag, home_label):
     time.sleep(5)
     wait_boot()
     adb("am", "start", "-W", "-n", f"{PKG}/{ACT}")
-    time.sleep(8)
+    time.sleep(9)
     ok = bool(find(home_label, tries=5))
     print(f"locale {tag} after reboot: {'took' if ok else 'still not applied'}")
+    if not ok:
+        MISSES.append((f"locale {tag}",))
     return ok
-
-
-def pid():
-    return adb("pidof", PKG).strip()
 
 
 def main():
     # A clean slate, then the first run: onboarding, then the paywall.
     adb("pm", "clear", PKG)
-    start()
+    time.sleep(3)
+    ensure_app()
     shot("first_run_onboarding")
-    tap("Skip", "تخطٍ", "تخطي", "Next", "التالي")
-    time.sleep(2)
-    shot("paywall_after_onboarding")
-    tap("Not now", "ليس الآن")
-    time.sleep(2)
-    shot("after_paywall_close")
-    tap("No thanks", "لا شكرًا", "لا شكرا")
-    time.sleep(2)
+    pass_intro()
     shot("home_after_offer")
 
     # Home, with the banner above the bottom bar.
     time.sleep(3)
     shot("home_banner")
 
-    # The back rule, in the order that proves both halves: one press warns and
-    # stays; two presses inside the two seconds leave. The pair is sent without
-    # a screenshot between them, because a capture takes longer than the window
-    # and the second press would arrive as a fresh first press.
+    # The back rule, both halves. One press warns and stays; a pair inside the
+    # two seconds leaves. The pair goes out without a screenshot between them,
+    # because a capture takes longer than the window.
     adb("input", "keyevent", "KEYCODE_BACK")
     time.sleep(0.6)
     shot("back_first_press_notice")
-    print(f"BACK after one press: pid=[{pid()}]")
     time.sleep(2.5)
-    before = pid()
     adb("input", "keyevent", "KEYCODE_BACK")
     time.sleep(0.2)
     adb("input", "keyevent", "KEYCODE_BACK")
     time.sleep(2.5)
-    after = pid()
-    print(f"BACK pair: pid before=[{before}] after=[{after}]")
     shot("back_after_pair")
+    left = not focused()
+    print(f"BACK pair left the app: {left}")
 
     # Back from another tab goes home, it does not leave.
-    start()
+    ensure_app()
     tap("Log", "السجل")
     adb("input", "keyevent", "KEYCODE_BACK")
     time.sleep(1.5)
     shot("back_from_tab_home")
-    print(f"BACK from tab: pid=[{pid()}]")
+    print(f"BACK from tab stayed in the app: {focused()}")
 
-    # The plate: one food from each of the three parts, scrolling the list.
+    # The plate: the explanation first, then one food from each of three parts.
     tap("Plate", "الطبق")
     time.sleep(1)
     dismiss_dialog()
@@ -295,39 +311,39 @@ def main():
     time.sleep(0.5)
     shot("log_dialog")
     tap("Save", "حفظ")
-    time.sleep(5)
+    time.sleep(6)
     shot("interstitial_after_save")
 
     # The rewarded entry, visible before the free log runs out.
     tap("Watch and add 10", "شاهد وأضف 10")
-    time.sleep(8)
+    time.sleep(10)
     shot("rewarded")
-    # Close the end card the way a reader would, then let the app settle.
-    tap("×", "Close", "إغلاق", tries=2, settle=1.0)
     adb("input", "keyevent", "KEYCODE_BACK")
-    time.sleep(2)
+    time.sleep(3)
 
     # The app-open placement: only a real return from the background earns it.
     adb("input", "keyevent", "KEYCODE_HOME")
-    time.sleep(3)
-    adb("am", "start", "-W", "-n", f"{PKG}/{ACT}")
-    time.sleep(8)
+    time.sleep(4)
+    ensure_app(settle=8)
     shot("app_open")
 
-    # The same tour in Arabic.
+    # The same tour in Arabic, after the locale change restarts the device.
     set_locale("ar-SA", "اليوم")
+    ensure_app()
+    pass_intro()
     shot("home_ar")
-    tap("الخطة", tries=3)
+    tap("الخطة", tries=4)
     time.sleep(3)
     shot("plan_ar")
-    tap("السجل", tries=3)
+    tap("السجل", tries=4)
     time.sleep(2)
     shot("log_ar")
-    tap("المؤشر", tries=3)
+    tap("المؤشر", tries=4)
     time.sleep(2)
     shot("table_ar")
-    tap("الطبق", tries=3)
+    tap("الطبق", tries=4)
     time.sleep(2)
+    dismiss_dialog()
     shot("plate_ar")
     adb("input", "keyevent", "KEYCODE_BACK")
     time.sleep(0.6)
@@ -335,6 +351,7 @@ def main():
 
     # Back to English for the store captures.
     set_locale("en-US", "Today")
+    ensure_app()
     shot("home_en_again")
 
     if MISSES:
