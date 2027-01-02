@@ -154,23 +154,59 @@ def tap_field(index=0):
     return False
 
 
+def dismiss_dialog():
+    """Close an explanation dialog if one is up, so the tab bar is reachable."""
+    for label in ("Got it", "فهمت", "OK", "حسنًا"):
+        hit = find(label, tries=2)
+        if hit:
+            tap_node(hit)
+            time.sleep(1.0)
+            return True
+    return False
+
+
 def start():
     adb("am", "start", "-W", "-n", f"{PKG}/{ACT}")
     time.sleep(7)
 
 
-def set_locale(tag):
+def wait_boot(limit=240):
+    subprocess.run(["adb", "wait-for-device"], timeout=limit)
+    for _ in range(limit):
+        if "1" in adb("getprop", "sys.boot_completed"):
+            time.sleep(5)
+            return True
+        time.sleep(2)
+    return False
+
+
+def set_locale(tag, home_label):
     """Arabic has to be the app's own locale, not just the system's setting.
 
-    `settings put system_locales` only lands at the next boot, which is why the
-    first proof run's Arabic half photographed the English app. The per-app
-    locale is the API that actually takes effect on this API level.
+    The per-app locale is tried first because it needs no reboot. On this image
+    it does not change what the app renders, so the system locale is written and
+    the device is rebooted: a boot is the only thing that made
+    `settings put system_locales` take effect in the first two runs.
     """
     adb("cmd", "locale", "set-app-locales", PKG, "--user", "0", tag)
     adb("am", "force-stop", PKG)
     time.sleep(1)
     adb("am", "start", "-W", "-n", f"{PKG}/{ACT}")
     time.sleep(7)
+    if find(home_label, tries=3):
+        print(f"locale {tag} took without a reboot")
+        return True
+    print(f"locale {tag} did not take; writing the system locale and rebooting")
+    adb("settings", "put", "system", "system_locales", tag)
+    adb("setprop", "persist.sys.locale", tag)
+    adb("reboot")
+    time.sleep(5)
+    wait_boot()
+    adb("am", "start", "-W", "-n", f"{PKG}/{ACT}")
+    time.sleep(8)
+    ok = bool(find(home_label, tries=5))
+    print(f"locale {tag} after reboot: {'took' if ok else 'still not applied'}")
+    return ok
 
 
 def pid():
@@ -224,6 +260,8 @@ def main():
 
     # The plate: one food from each of the three parts, scrolling the list.
     tap("Plate", "الطبق")
+    time.sleep(1)
+    dismiss_dialog()
     shot("plate_empty")
     tap_scrolling("Tomato and cucumber", "طماطم وخيار")
     tap_scrolling("100% whole grain bread", "خبز الحبوب الكاملة", "Whole grain bread")
@@ -231,6 +269,7 @@ def main():
     shot("plate_filled")
 
     # The plan, scrolled to the native placement in the list.
+    dismiss_dialog()
     tap("Plan", "الخطة")
     time.sleep(3)
     shot("plan")
@@ -276,7 +315,7 @@ def main():
     shot("app_open")
 
     # The same tour in Arabic.
-    set_locale("ar-SA")
+    set_locale("ar-SA", "اليوم")
     shot("home_ar")
     tap("الخطة", tries=3)
     time.sleep(3)
@@ -295,7 +334,7 @@ def main():
     shot("back_notice_ar")
 
     # Back to English for the store captures.
-    set_locale("en-US")
+    set_locale("en-US", "Today")
     shot("home_en_again")
 
     if MISSES:
