@@ -76,7 +76,11 @@ class _RoidAppState extends State<RoidApp> with WidgetsBindingObserver {
     // decides what counts as one. Nothing here waits for the ad.
     if (resumed) {
       unawaited(AdBreaks.onResumed());
-    } else {
+    } else if (state == AppLifecycleState.paused) {
+      // Only `paused` means the app was left. Android emits `hidden` and
+      // `inactive` on the way back in as well as on the way out, so marking
+      // every non-resumed state as backgrounded stamped the clock microseconds
+      // before the resume and the app-open placement was refused every time.
       AdBreaks.policy.noteBackgrounded();
     }
   }

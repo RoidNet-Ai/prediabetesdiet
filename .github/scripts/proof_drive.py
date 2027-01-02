@@ -89,16 +89,42 @@ def icon_evidence():
                        capture_output=True, text=True, timeout=120)
     icons = dict(re.findall(r"application-icon-(\d+):'([^']+)'", r.stdout))
     wanted = (("apk_icon_48", "160"), ("apk_icon_192", "480"), ("apk_icon_640", "640"))
-    for name, density in wanted:
-        entry = icons.get(density) or icons.get(sorted(icons)[-1] if icons else "")
-        if not entry:
-            print(f"no icon at density {density} in the apk")
-            MISSES.append((f"icon {density}",))
-            continue
+    def resource_file(name, kind):
+        dump = subprocess.run([aapt, "dump", "resources", "apk/app-release.apk"],
+                              capture_output=True, text=True, timeout=180).stdout
+        m = re.search(rf"resource 0x[0-9a-f]+ {kind}/{name}\b\s*\n\s*\(\) \(file\) (\S+)", dump)
+        return m.group(1) if m else None
+
+    def save(name, entry):
         out = os.path.join(OUT, f"{name}.png")
         with open(out, "wb") as f:
             subprocess.run(["unzip", "-p", "apk/app-release.apk", entry], stdout=f, timeout=120)
-        print(f"icon from the apk at {density}: {entry} -> {out} ({os.path.getsize(out)} bytes)")
+        size = os.path.getsize(out)
+        print(f"icon from the apk: {entry} -> {out} ({size} bytes)")
+        if size < 200:
+            MISSES.append((f"icon {name}",))
+
+    entry = icons.get("480") or (sorted(icons.values())[-1] if icons else None)
+    if not entry:
+        print("the apk's manifest names no application icon")
+        MISSES.append(("icon entry",))
+        return
+    if entry.endswith(".xml"):
+        # An adaptive icon: the manifest points at XML, and the two layers are
+        # the drawables it names.
+        xml = subprocess.run(["unzip", "-p", "apk/app-release.apk", entry],
+                             capture_output=True, text=True, timeout=120).stdout
+        names = re.findall(r"@(?:drawable|mipmap)/([A-Za-z0-9_]+)", xml)
+        print(f"adaptive icon {entry} names {names}")
+        for nm in names:
+            f = resource_file(nm, "drawable") or resource_file(nm, "mipmap")
+            if f:
+                save(f"apk_icon_{nm}", f)
+            else:
+                print(f"could not resolve {nm} in the apk")
+                MISSES.append((f"icon {nm}",))
+        return
+    save("apk_icon_480", entry)
 
 
 def screen_size():
