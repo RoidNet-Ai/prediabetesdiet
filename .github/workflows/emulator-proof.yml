@@ -103,17 +103,9 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           script: |
-            set +e
-            export PKG=$(sed -n 's/^PKG=//p' apk/package.txt | head -1)
-            export ACT=$(sed -n 's/^ACT=//p' apk/package.txt | head -1)
-            export SHOTS=shots
             adb install -r apk/app-release.apk
             adb logcat -c
-            python3 .github/scripts/proof_drive.py 2>&1 | tee drive.log
-            adb logcat -d > logcat.txt
-            echo "== ad lines"; grep -E "Ads: " logcat.txt | sort | uniq -c
-            echo "== fatal"; grep -c "FATAL EXCEPTION" logcat.txt
-            ls -l shots
+            bash .github/scripts/drive.sh
 
       - name: Keep the proof
         if: always()
