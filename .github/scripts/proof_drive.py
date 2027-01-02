@@ -104,27 +104,54 @@ def icon_evidence():
         if size < 200:
             MISSES.append((f"icon {name}",))
 
-    # An adaptive icon is compiled binary XML inside the APK, so the layers are
-    # found through the resource table, by name, rather than by reading it.
+    # An adaptive icon is compiled binary XML inside the APK, and a shrunk APK
+    # renames both its files and its resources, so neither the path nor the name
+    # can be guessed. Two routes, both by identity rather than by name: the
+    # layer ids the icon XML points at, then the pixel size of the pngs.
     dump = subprocess.run([aapt, "dump", "resources", "apk/app-release.apk"],
                           capture_output=True, text=True, timeout=180).stdout
-    found = re.findall(
-        r"resource 0x[0-9a-f]+ (?:drawable|mipmap)/([A-Za-z0-9_]*ic_launcher[A-Za-z0-9_]*)\s*\n"
-        r"\s*\(\) \(file\) (\S+\.png)", dump)
-    if found:
-        for nm, f in found:
-            save(f"apk_icon_{nm}", f)
-        return
+    by_id = dict(re.findall(r"resource (0x[0-9a-f]+) [^\n]*\n\s*\(\) \(file\) (\S+\.png)", dump))
     entry = icons.get("480") or (sorted(icons.values())[-1] if icons else None)
-    if not entry:
-        print("the apk's manifest names no application icon")
-        MISSES.append(("icon entry",))
+    if entry and entry.endswith(".xml"):
+        tree = subprocess.run([aapt, "dump", "xmltree", "apk/app-release.apk", "--file", entry],
+                              capture_output=True, text=True, timeout=120).stdout
+        ids = re.findall(r"@(0x[0-9a-f]{8})", tree)
+        saved = 0
+        for i in dict.fromkeys(ids):
+            f = by_id.get(i)
+            if f:
+                save(f"apk_icon_layer_{i}", f)
+                saved += 1
+        if saved:
+            return
+
+    # Fallback: the launcher pngs are the square ones, and their size is the
+    # one thing a shrunk APK cannot rename.
+    listing = subprocess.run(["unzip", "-l", "apk/app-release.apk"],
+                             capture_output=True, text=True, timeout=120).stdout
+    candidates = [ln.split()[-1] for ln in listing.splitlines()
+                  if ln.strip().endswith(".png") and ln.split()[-1].startswith("res/")]
+    saved = 0
+    for path in candidates:
+        raw = subprocess.run(["unzip", "-p", "apk/app-release.apk", path],
+                             capture_output=True, timeout=120).stdout
+        if len(raw) < 33 or raw[12:16] != b"IHDR":
+            continue
+        w = int.from_bytes(raw[16:20], "big")
+        h = int.from_bytes(raw[20:24], "big")
+        if w != h or w < 48 or w > 432:
+            continue
+        if w not in (48, 72, 96, 144, 192, 108, 162, 216, 324, 432):
+            continue
+        out = os.path.join(OUT, f"apk_icon_{w}px.png")
+        with open(out, "wb") as f:
+            f.write(raw)
+        print(f"icon from the apk: {path} ({w}x{h}) -> {out}")
+        saved += 1
+    if saved:
         return
-    if entry.endswith(".xml"):
-        print(f"adaptive icon {entry} but its layers are not named in the resources")
-        MISSES.append(("icon layers",))
-        return
-    save("apk_icon_480", entry)
+    print("no launcher png could be found inside the apk")
+    MISSES.append(("icon in apk",))
 
 
 def screen_size():
