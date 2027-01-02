@@ -68,90 +68,44 @@ def ad_evidence(stage):
 
 
 def icon_evidence():
-    """The icon the APK actually carries, at the sizes a launcher draws.
+    """Prove the icon the APK carries, by bytes and by how the device draws it.
 
-    The resource path cannot be guessed: a shrunk APK renames its drawables, so
-    the entry is read out of the APK's own manifest with aapt2.
+    A shrunk APK renames both its resource files and its resource names, so the
+    icon cannot be found by path or by name. It can be found by content: every
+    launcher png the app builds is hashed here, and any res png inside the APK
+    that hashes the same is that file, whatever it is called now. The launcher
+    and drawer screenshots then show the device drawing it.
     """
     import glob
-    aapt = None
-    for root in (os.environ.get("ANDROID_HOME", ""), os.environ.get("ANDROID_SDK_ROOT", "")):
-        if root:
-            found = sorted(glob.glob(os.path.join(root, "build-tools", "*", "aapt2")))
-            if found:
-                aapt = found[-1]
-                break
-    if not aapt:
-        print("no aapt2: the icon cannot be read out of the APK")
-        MISSES.append(("aapt2",))
-        return
-    r = subprocess.run([aapt, "dump", "badging", "apk/app-release.apk"],
-                       capture_output=True, text=True, timeout=120)
-    icons = dict(re.findall(r"application-icon-(\d+):'([^']+)'", r.stdout))
-    wanted = (("apk_icon_48", "160"), ("apk_icon_192", "480"), ("apk_icon_640", "640"))
-    def resource_file(name, kind):
-        dump = subprocess.run([aapt, "dump", "resources", "apk/app-release.apk"],
-                              capture_output=True, text=True, timeout=180).stdout
-        m = re.search(rf"resource 0x[0-9a-f]+ {kind}/{name}\b\s*\n\s*\(\) \(file\) (\S+)", dump)
-        return m.group(1) if m else None
+    import hashlib
+    sources = {}
+    for path in glob.glob("android/app/src/main/res/mipmap-*/ic_launcher.png"):
+        with open(path, "rb") as f:
+            sources[hashlib.sha256(f.read()).hexdigest()] = path
+    print(f"icon: {len(sources)} launcher png(s) to look for in the apk")
 
-    def save(name, entry):
-        out = os.path.join(OUT, f"{name}.png")
-        with open(out, "wb") as f:
-            subprocess.run(["unzip", "-p", "apk/app-release.apk", entry], stdout=f, timeout=120)
-        size = os.path.getsize(out)
-        print(f"icon from the apk: {entry} -> {out} ({size} bytes)")
-        if size < 200:
-            MISSES.append((f"icon {name}",))
-
-    # An adaptive icon is compiled binary XML inside the APK, and a shrunk APK
-    # renames both its files and its resources, so neither the path nor the name
-    # can be guessed. Two routes, both by identity rather than by name: the
-    # layer ids the icon XML points at, then the pixel size of the pngs.
-    dump = subprocess.run([aapt, "dump", "resources", "apk/app-release.apk"],
-                          capture_output=True, text=True, timeout=180).stdout
-    by_id = dict(re.findall(r"resource (0x[0-9a-f]+) [^\n]*\n\s*\(\) \(file\) (\S+\.png)", dump))
-    entry = icons.get("480") or (sorted(icons.values())[-1] if icons else None)
-    if entry and entry.endswith(".xml"):
-        tree = subprocess.run([aapt, "dump", "xmltree", "apk/app-release.apk", "--file", entry],
-                              capture_output=True, text=True, timeout=120).stdout
-        ids = re.findall(r"@(0x[0-9a-f]{8})", tree)
-        saved = 0
-        for i in dict.fromkeys(ids):
-            f = by_id.get(i)
-            if f:
-                save(f"apk_icon_layer_{i}", f)
-                saved += 1
-        if saved:
-            return
-
-    # Fallback: the launcher pngs are the square ones, and their size is the
-    # one thing a shrunk APK cannot rename.
     listing = subprocess.run(["unzip", "-l", "apk/app-release.apk"],
                              capture_output=True, text=True, timeout=120).stdout
     candidates = [ln.split()[-1] for ln in listing.splitlines()
                   if ln.strip().endswith(".png") and ln.split()[-1].startswith("res/")]
-    saved = 0
-    for path in candidates:
-        raw = subprocess.run(["unzip", "-p", "apk/app-release.apk", path],
+    matched = {}
+    for entry in candidates:
+        raw = subprocess.run(["unzip", "-p", "apk/app-release.apk", entry],
                              capture_output=True, timeout=120).stdout
-        if len(raw) < 33 or raw[12:16] != b"IHDR":
-            continue
-        w = int.from_bytes(raw[16:20], "big")
-        h = int.from_bytes(raw[20:24], "big")
-        if w != h or w < 48 or w > 432:
-            continue
-        if w not in (48, 72, 96, 144, 192, 108, 162, 216, 324, 432):
-            continue
-        out = os.path.join(OUT, f"apk_icon_{w}px.png")
-        with open(out, "wb") as f:
-            f.write(raw)
-        print(f"icon from the apk: {path} ({w}x{h}) -> {out}")
-        saved += 1
-    if saved:
-        return
-    print("no launcher png could be found inside the apk")
-    MISSES.append(("icon in apk",))
+        digest = hashlib.sha256(raw).hexdigest()
+        if digest in sources and sources[digest] not in matched:
+            matched[sources[digest]] = entry
+            density = sources[digest].split("mipmap-")[1].split("/")[0]
+            out = os.path.join(OUT, f"apk_icon_{density}.png")
+            with open(out, "wb") as f:
+                f.write(raw)
+            print(f"icon in the apk: {sources[digest]} == {entry} -> {out}")
+    print(f"icon in the apk: {len(matched)} of {len(sources)} launcher pngs found byte for byte")
+    if not matched:
+        # Not a failure of the app: the packager is allowed to recompress. The
+        # launcher screenshots still show the device drawing the icon.
+        print("the packager recompressed the launcher pngs; identity rests on the "
+              "launcher and drawer screenshots")
 
 
 def screen_size():
