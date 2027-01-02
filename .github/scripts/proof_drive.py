@@ -365,10 +365,10 @@ def main():
     tap("Plan", "الخطة")
     time.sleep(3)
     shot("plan")
-    swipe_up(0.5)
-    time.sleep(2)
-    swipe_up(0.5)
-    time.sleep(3)
+    for _ in range(3):
+        swipe_up(0.5)
+        time.sleep(2)
+    time.sleep(4)
     shot("plan_native")
     ad_evidence("native")
 
@@ -400,9 +400,13 @@ def main():
     ad_evidence("rewarded")
     settle_after_ad("rewarded")
 
-    # The app-open placement: only a real return from the background earns it.
+    # The app-open placement: only a real return from the background earns it,
+    # and the app's own policy calls a return real after 30 seconds away. A
+    # four-second glance is refused by design, which is why the first run that
+    # looked for this placement found nothing.
     adb("input", "keyevent", "KEYCODE_HOME")
-    time.sleep(4)
+    print("app-open: 35s in the background, the policy's minimum is 30")
+    time.sleep(35)
     ensure_app(settle=8)
     shot("app_open")
     ad_evidence("app-open")

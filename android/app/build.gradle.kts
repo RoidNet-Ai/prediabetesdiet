@@ -100,6 +100,16 @@ android {
         manifestPlaceholders["admobAppId"] = admobAppId
     }
 
+    packaging {
+        // Compress the native libraries. AGP stores them uncompressed so an
+        // install does not have to extract them, which is 17 MB of this APK:
+        // libflutter.so alone is 11.3 MB stored and about half that deflated.
+        // The first launch pays a one-off extraction instead.
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+
     signingConfigs {
         if (hasReleaseKey) {
             create("release") {
@@ -125,10 +135,8 @@ android {
             // so without this file the app dies during provider startup before any
             // Dart code runs. The rule itself is in proguard-rules.pro.
             proguardFile("proguard-rules.pro")
-            // Shrink and obfuscate the Java/Kotlin side. Without this the dex is
-            // every class the SDKs ship (7.4 MB of this APK), most of it never
-            // reached; with it, the code the app runs is what ships. Resource
-            // shrinking drops the drawables and layouts nothing references.
+            // Flutter turns R8 on for release builds itself; both are named
+            // here so the setting cannot be lost to a plugin change.
             isMinifyEnabled = true
             isShrinkResources = true
         }

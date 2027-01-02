@@ -65,6 +65,9 @@ class _NativeAdCardState extends State<NativeAdCard> {
           setState(() => _loaded = true);
         },
         onAdFailedToLoad: (ad, error) {
+          // Named, not swallowed: a placement that never loads is a placement
+          // the proof cannot show, and silence made that look like success.
+          debugPrint('Ads: native load failed ${error.code} ${error.message}');
           ad.dispose();
           if (!mounted) return;
           setState(() {
